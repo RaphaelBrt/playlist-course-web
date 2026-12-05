@@ -1,0 +1,1316 @@
+{
+ "version": 1,
+ "_aide": "Rubriques de la course : titres, problématiques, mots-clés de recherche (FR/EN), familles et quelques notions de manuel. Données génériques et publiques : rien d'interne à une organisation ni de contenu de notes personnelles. Une rubrique dont l'identifiant figure aussi dans interets.json reprend les concepts, questions et morceaux de cette fiche.",
+ "familles": [
+  {
+   "id": "strategie",
+   "libelle": "Stratégie et défense"
+  },
+  {
+   "id": "technologies",
+   "libelle": "Technologies"
+  },
+  {
+   "id": "sciences",
+   "libelle": "Sciences et cognition"
+  },
+  {
+   "id": "geopolitique",
+   "libelle": "Géopolitique"
+  },
+  {
+   "id": "philosophie",
+   "libelle": "Philosophie et idées"
+  },
+  {
+   "id": "litterature",
+   "libelle": "Littérature et culture"
+  },
+  {
+   "id": "economie",
+   "libelle": "Économie"
+  },
+  {
+   "id": "societe",
+   "libelle": "Société, droit et institutions"
+  },
+  {
+   "id": "musique",
+   "libelle": "Musique"
+  }
+ ],
+ "rubriques": [
+  {
+   "id": "dissuasion",
+   "titre": "La dissuasion nucléaire",
+   "famille": "strategie",
+   "problematique": "La dissuasion nucléaire reste-t-elle crédible face aux frappes hypervéloces, au cyber et à l'IA ?",
+   "mots_cles": [
+    "dissuasion nucléaire",
+    "nuclear deterrence",
+    "doctrine nucléaire",
+    "missile hypersonique",
+    "maîtrise des armements"
+   ],
+   "echos": [
+    "doctrine_russe",
+    "montee_extremes",
+    "espace",
+    "cyber"
+   ]
+  },
+  {
+   "id": "dilemme_securite",
+   "titre": "Dilemme de sécurité et réarmement",
+   "famille": "strategie",
+   "problematique": "S'armer pour se protéger rend-il plus sûr, ou déclenche-t-il la course aux armements qu'on voulait éviter ?",
+   "mots_cles": [
+    "réarmement",
+    "dilemme de sécurité",
+    "security dilemma",
+    "course aux armements",
+    "arms race"
+   ],
+   "echos": [
+    "defense_economie",
+    "chine",
+    "europe_defense"
+   ]
+  },
+  {
+   "id": "friction",
+   "titre": "Friction, brouillard et incertitude",
+   "famille": "strategie",
+   "problematique": "Peut-on planifier la guerre, ou seulement s'adapter plus vite que l'adversaire ?",
+   "mots_cles": [
+    "Clausewitz",
+    "brouillard de la guerre",
+    "friction de la guerre",
+    "boucle OODA",
+    "stratégie militaire"
+   ],
+   "echos": [
+    "commandement",
+    "ukraine"
+   ]
+  },
+  {
+   "id": "systeme_ennemi",
+   "titre": "L'adversaire comme système",
+   "famille": "strategie",
+   "problematique": "Frapper peu pour paralyser un adversaire : la précision remplace-t-elle la masse, ou l'adversaire s'adapte-t-il toujours ?",
+   "mots_cles": [
+    "puissance aérienne",
+    "air power",
+    "frappes de précision",
+    "centre de gravité",
+    "ciblage stratégique"
+   ],
+   "echos": [
+    "puissance_aerienne",
+    "robotisation"
+   ]
+  },
+  {
+   "id": "doctrine_russe",
+   "titre": "Doctrine militaire russe",
+   "famille": "strategie",
+   "problematique": "La doctrine militaire russe est-elle un système cohérent, de la dissuasion nucléaire à la guerre hybride, ou une adaptation permanente aux revers ?",
+   "mots_cles": [
+    "doctrine militaire russe",
+    "Russian military doctrine",
+    "armée russe",
+    "guerre hybride russe",
+    "Russian way of war"
+   ],
+   "echos": [
+    "dissuasion",
+    "guerre_zone_grise",
+    "ukraine",
+    "robotisation"
+   ],
+   "notions": [
+    {
+     "nom": "Dissuasion nucléaire déclaratoire",
+     "definition": "Texte public qui fixe les conditions d'emploi possible de l'arme nucléaire ; sa rédaction vise autant à signaler qu'à décrire."
+    },
+    {
+     "nom": "Escalade pour désescalader",
+     "definition": "Notion prêtée à la pensée stratégique russe : une escalade limitée pour obliger l'adversaire à céder ; son statut de doctrine officielle est débattu par les chercheurs."
+    },
+    {
+     "nom": "Artillerie et masse",
+     "definition": "Tradition soviétique puis russe qui fait de l'artillerie le premier moyen de destruction, par le volume des feux plus que par la précision."
+    }
+   ],
+   "questions": [
+    "Qu'est-ce qui, dans une doctrine publiée, relève de la dissuasion et qu'est-ce qui relève de l'information ?",
+    "Une armée de masse peut-elle s'adapter aussi vite qu'une armée de réseaux ?"
+   ]
+  },
+  {
+   "id": "robotisation",
+   "titre": "Robotisation du champ de bataille",
+   "famille": "strategie",
+   "problematique": "Drones, essaims, autonomie : la masse bon marché supplante-t-elle les plateformes d'élite, et qui répond des actes d'une machine ?",
+   "mots_cles": [
+    "drones militaires",
+    "guerre des drones",
+    "essaims de drones",
+    "armes autonomes",
+    "autonomous weapons",
+    "swarm"
+   ],
+   "echos": [
+    "ukraine",
+    "puissance_aerienne",
+    "alignement_ia",
+    "guerre_juste"
+   ],
+   "notions": [
+    {
+     "nom": "Masse bon marché",
+     "definition": "Compensation de la qualité par le nombre de systèmes peu coûteux, au risque de saturer la défense adverse plutôt que de la percer."
+    },
+    {
+     "nom": "Autonomie graduée",
+     "definition": "Du contrôle humain permanent à l'engagement sans intervention : la boucle de décision se déplace par degrés, pas d'un seul coup."
+    },
+    {
+     "nom": "Humain dans la boucle ou sur la boucle",
+     "definition": "L'humain décide chaque tir, ou surveille et peut interrompre ; cette différence fonde une grande part des débats juridiques et éthiques."
+    }
+   ],
+   "questions": [
+    "Quel tir confierais-tu à une machine, et lequel jamais ?",
+    "Un drone peu coûteux abattu par un missile très coûteux : qui gagne l'échange ?"
+   ]
+  },
+  {
+   "id": "puissance_aerienne",
+   "titre": "Puissance aérienne et défense aérienne",
+   "famille": "strategie",
+   "problematique": "La maîtrise de l'air est-elle encore acquise à qui possède les meilleurs avions, face aux défenses multicouches et aux drones ?",
+   "mots_cles": [
+    "puissance aérienne",
+    "maîtrise de l'air",
+    "air superiority",
+    "défense sol-air",
+    "air defense",
+    "SEAD"
+   ],
+   "echos": [
+    "systeme_ennemi",
+    "robotisation",
+    "espace"
+   ],
+   "notions": [
+    {
+     "nom": "Maîtrise de l'air",
+     "definition": "Degré de liberté d'action dans la troisième dimension, de la supériorité locale et temporaire à la suprématie durable ; elle conditionne les autres opérations."
+    },
+    {
+     "nom": "Déni d'accès",
+     "definition": "Stratégie qui vise à empêcher l'adversaire d'entrer ou de manœuvrer dans une zone, sans chercher à le vaincre ailleurs."
+    },
+    {
+     "nom": "Défense multicouche",
+     "definition": "Empilement de systèmes de portées différentes, du missile à longue portée au canon antiaérien, pour qu'aucune menace ne passe par un seul trou."
+    }
+   ],
+   "questions": [
+    "Que reste-t-il de la supériorité aérienne quand le ciel est saturé de petits appareils ?",
+    "Vaut-il mieux protéger ses avions au sol ou les rendre inutiles à détruire ?"
+   ]
+  },
+  {
+   "id": "guerre_zone_grise",
+   "titre": "Guerre hybride et zone grise",
+   "famille": "strategie",
+   "problematique": "Où finit la paix : sabotages, désinformation et cyberattaques sous le seuil de la guerre ont-ils changé la nature du conflit ?",
+   "mots_cles": [
+    "guerre hybride",
+    "zone grise",
+    "hybrid warfare",
+    "gray zone",
+    "sabotage",
+    "ingérence étrangère"
+   ],
+   "echos": [
+    "doctrine_russe",
+    "cyber",
+    "guerre_cognitive",
+    "droit_international"
+   ],
+   "notions": [
+    {
+     "nom": "Zone grise",
+     "definition": "Espace entre paix et guerre ouverte où l'on agit de manière ambiguë, sans franchir le seuil qui déclencherait une riposte armée."
+    },
+    {
+     "nom": "Attribution",
+     "definition": "Fait de désigner l'auteur d'une attaque ; plus elle est difficile, plus l'agresseur peut nier et plus la riposte est hésitante."
+    },
+    {
+     "nom": "Seuil",
+     "definition": "Niveau de violence ou de dommage au-delà duquel un État juge légitime de répondre par la force."
+    }
+   ],
+   "questions": [
+    "À partir de quel acte hostile ta réponse changerait-elle de nature ?",
+    "Une attaque qu'on ne peut pas attribuer se dissuade-t-elle ?"
+   ]
+  },
+  {
+   "id": "commandement",
+   "titre": "Commandement, décision et initiative",
+   "famille": "strategie",
+   "problematique": "Faut-il commander par l'ordre précis ou par l'intention : la subsidiarité tient-elle quand tout va plus vite ?",
+   "mots_cles": [
+    "commandement militaire",
+    "leadership",
+    "Auftragstaktik",
+    "mission command",
+    "initiative tactique",
+    "prise de décision"
+   ],
+   "echos": [
+    "friction",
+    "biais_cognitifs",
+    "emergence_complexite"
+   ],
+   "notions": [
+    {
+     "nom": "Commandement par l'intention",
+     "definition": "Le chef donne le but et les limites ; les subordonnés choisissent la manière, ce qui accélère l'action et exige la confiance (Auftragstaktik)."
+    },
+    {
+     "nom": "Cercle de sécurité",
+     "definition": "Idée qu'un chef qui protège ses subordonnés obtient en retour leur loyauté et leur initiative (Simon Sinek)."
+    },
+    {
+     "nom": "Charge cognitive du décideur",
+     "definition": "Quantité d'informations qu'un décideur peut traiter ; au-delà, la décision se dégrade ou se recentralise."
+    }
+   ],
+   "questions": [
+    "La dernière fois que tu as donné un but plutôt qu'une consigne, qu'est-il arrivé ?",
+    "Que peut-on déléguer sans perdre la responsabilité ?"
+   ]
+  },
+  {
+   "id": "exponentielle",
+   "titre": "Technologie plus rapide que les institutions",
+   "famille": "technologies",
+   "problematique": "Les institutions peuvent-elles suivre une technologie qui progresse de façon exponentielle ?",
+   "mots_cles": [
+    "technologies exponentielles",
+    "loi de Moore",
+    "régulation technologique",
+    "rythme de l'innovation",
+    "exponential technology"
+   ],
+   "echos": [
+    "revolution_ia",
+    "alignement_ia",
+    "quantique"
+   ]
+  },
+  {
+   "id": "dual_use",
+   "titre": "Double usage civil et militaire",
+   "famille": "technologies",
+   "problematique": "Peut-on contrôler une technologie dont l'usage civil est indispensable et l'usage militaire inévitable ?",
+   "mots_cles": [
+    "double usage",
+    "dual use",
+    "technologies critiques",
+    "contrôle des exportations",
+    "civil militaire"
+   ],
+   "echos": [
+    "espace",
+    "cyber",
+    "chine"
+   ]
+  },
+  {
+   "id": "espace",
+   "titre": "Espace, bien commun disputé",
+   "famille": "technologies",
+   "problematique": "L'espace peut-il rester un bien commun alors qu'il devient un champ de bataille ?",
+   "mots_cles": [
+    "espace militaire",
+    "constellations de satellites",
+    "space warfare",
+    "New Space",
+    "débris spatiaux"
+   ],
+   "echos": [
+    "dual_use",
+    "dissuasion",
+    "puissance_aerienne"
+   ]
+  },
+  {
+   "id": "revolution_ia",
+   "titre": "La révolution IA",
+   "famille": "technologies",
+   "problematique": "L'IA générative est-elle une rupture comparable à l'électricité, ou un cycle de plus que les institutions absorberont ?",
+   "mots_cles": [
+    "intelligence artificielle",
+    "IA générative",
+    "generative AI",
+    "agents IA",
+    "LLM",
+    "AI revolution"
+   ],
+   "echos": [
+    "exponentielle",
+    "alignement_ia",
+    "effet_rebond",
+    "technique_autonome"
+   ],
+   "notions": [
+    {
+     "nom": "Passage à l'échelle",
+     "definition": "Constat empirique : en augmentant données, calcul et paramètres, les modèles gagnent des capacités que l'on n'avait pas programmées."
+    },
+    {
+     "nom": "Capacités émergentes",
+     "definition": "Aptitudes qui n'apparaissent qu'au-delà d'une certaine taille de modèle, donc difficiles à prévoir ; leur réalité est discutée par une partie des chercheurs."
+    },
+    {
+     "nom": "Agent",
+     "definition": "Système qui enchaîne lui-même des actions (chercher, écrire, exécuter) pour atteindre un objectif, au lieu de répondre une seule fois."
+    }
+   ],
+   "questions": [
+    "Quelle tâche de ta semaine confierais-tu déjà à un agent, et laquelle jamais ?",
+    "Qu'est-ce qui reste difficile pour une machine et facile pour toi ?"
+   ]
+  },
+  {
+   "id": "quantique",
+   "titre": "Le quantique",
+   "famille": "technologies",
+   "problematique": "Ordinateur et capteurs quantiques : promesse stratégique ou horizon sans cesse repoussé ?",
+   "mots_cles": [
+    "informatique quantique",
+    "quantum computing",
+    "cryptographie post-quantique",
+    "capteurs quantiques",
+    "quantum"
+   ],
+   "echos": [
+    "exponentielle",
+    "cyber",
+    "dual_use"
+   ],
+   "notions": [
+    {
+     "nom": "Qubit",
+     "definition": "Unité d'information quantique, qui peut combiner 0 et 1 (superposition) jusqu'à la mesure."
+    },
+    {
+     "nom": "Cryptographie post-quantique",
+     "definition": "Algorithmes de chiffrement conçus pour résister à un futur ordinateur quantique ; il faut migrer avant que celui-ci existe."
+    },
+    {
+     "nom": "Décohérence",
+     "definition": "Perte de l'état quantique sous l'effet de l'environnement : principal obstacle à des machines fiables à grande échelle."
+    }
+   ],
+   "questions": [
+    "Que protégerais-tu dès aujourd'hui contre un ordinateur qui n'existe pas encore ?",
+    "Un avantage quantique serait-il visible, ou resterait-il secret ?"
+   ]
+  },
+  {
+   "id": "cyber",
+   "titre": "Cyber et guerre algorithmique",
+   "famille": "technologies",
+   "problematique": "La cyberguerre est-elle une guerre ou un espionnage permanent : peut-on dissuader dans le cyberespace ?",
+   "mots_cles": [
+    "cyberguerre",
+    "cyberattaque",
+    "cyberdéfense",
+    "ransomware",
+    "cyber warfare",
+    "zero-day"
+   ],
+   "echos": [
+    "guerre_zone_grise",
+    "quantique",
+    "dissuasion"
+   ],
+   "notions": [
+    {
+     "nom": "Vulnérabilité zero-day",
+     "definition": "Faille inconnue de l'éditeur : l'attaquant garde l'avantage jusqu'à sa correction."
+    },
+    {
+     "nom": "Défense en profondeur",
+     "definition": "Superposition de protections indépendantes, pour qu'une faille unique ne suffise pas à compromettre le système."
+    },
+    {
+     "nom": "Menace persistante avancée",
+     "definition": "Intrusion discrète qui s'installe durablement dans un réseau pour espionner ou préparer une action."
+    }
+   ],
+   "questions": [
+    "Quelle faille de ton quotidien numérique n'a pas de seconde ligne de défense ?",
+    "Une cyberattaque doit-elle être traitée comme un acte de guerre ?"
+   ]
+  },
+  {
+   "id": "alignement_ia",
+   "titre": "Sécurité et gouvernance de l'IA",
+   "famille": "technologies",
+   "problematique": "Peut-on garder le contrôle de systèmes plus capables que leurs concepteurs, et qui doit en décider ?",
+   "mots_cles": [
+    "sécurité de l'IA",
+    "AI safety",
+    "alignement IA",
+    "AI governance",
+    "régulation de l'IA",
+    "AI Act"
+   ],
+   "echos": [
+    "revolution_ia",
+    "exponentielle",
+    "technique_autonome",
+    "robotisation"
+   ],
+   "notions": [
+    {
+     "nom": "Alignement",
+     "definition": "Faire en sorte qu'un système poursuive réellement les buts voulus par ses concepteurs, et pas seulement ceux qu'on a su écrire."
+    },
+    {
+     "nom": "Convergence instrumentale",
+     "definition": "Hypothèse selon laquelle des buts très différents conduisent à des sous-buts communs : acquérir des ressources, éviter d'être arrêté."
+    },
+    {
+     "nom": "Dilemme de Collingridge",
+     "definition": "Au début d'une technologie, on peut la contrôler mais on la connaît mal ; quand on la connaît, elle est trop répandue pour être contrôlée."
+    }
+   ],
+   "questions": [
+    "Qui devrait pouvoir arrêter un système d'IA, et sur quel critère ?",
+    "Un modèle ouvert à tous est-il plus sûr ou plus dangereux qu'un modèle fermé ?"
+   ]
+  },
+  {
+   "id": "memoire_oubli",
+   "titre": "Mémoire, oubli et apprentissage",
+   "famille": "sciences",
+   "problematique": "Faut-il oublier pour mieux apprendre : la répétition espacée est-elle la meilleure méthode ?",
+   "mots_cles": [
+    "mémoire et oubli",
+    "courbe de l'oubli",
+    "répétition espacée",
+    "spaced repetition",
+    "neurosciences de l'apprentissage"
+   ],
+   "echos": [
+    "biais_cognitifs",
+    "mesure_cible",
+    "musique_performance"
+   ]
+  },
+  {
+   "id": "mesure_cible",
+   "titre": "Quand la mesure devient la cible",
+   "famille": "sciences",
+   "problematique": "Peut-on piloter avec des indicateurs sans fausser ce qu'ils mesurent ?",
+   "mots_cles": [
+    "loi de Goodhart",
+    "Goodhart's law",
+    "indicateurs de performance",
+    "évaluation",
+    "bureaucratie"
+   ],
+   "echos": [
+    "effet_rebond",
+    "memoire_oubli",
+    "defense_economie"
+   ]
+  },
+  {
+   "id": "biais_cognitifs",
+   "titre": "Biais cognitifs et décision",
+   "famille": "sciences",
+   "problematique": "Sommes-nous irrationnels ou seulement mal équipés : peut-on corriger ses biais, ou seulement concevoir des environnements qui les neutralisent ?",
+   "mots_cles": [
+    "biais cognitifs",
+    "Daniel Kahneman",
+    "heuristiques",
+    "prise de décision",
+    "cognitive biases",
+    "behavioral economics"
+   ],
+   "echos": [
+    "commandement",
+    "guerre_cognitive",
+    "memoire_oubli"
+   ],
+   "notions": [
+    {
+     "nom": "Heuristique",
+     "definition": "Raccourci mental rapide qui donne souvent une bonne réponse et parfois une erreur systématique."
+    },
+    {
+     "nom": "Biais d'ancrage",
+     "definition": "Tendance à rester accroché à une première valeur, même arbitraire, lors d'une estimation."
+    },
+    {
+     "nom": "Système 1 et système 2",
+     "definition": "Distinction popularisée par Daniel Kahneman entre pensée rapide et intuitive, et pensée lente et délibérée."
+    }
+   ],
+   "questions": [
+    "Quelle décision récente aurais-tu prise autrement avec un peu plus de temps ?",
+    "Un processus peut-il corriger un biais mieux qu'une formation ?"
+   ]
+  },
+  {
+   "id": "guerre_cognitive",
+   "titre": "Attention, influence et guerre cognitive",
+   "famille": "sciences",
+   "problematique": "L'attention est-elle devenue un champ de bataille : qui valide ce que nous tenons pour vrai ?",
+   "mots_cles": [
+    "guerre cognitive",
+    "désinformation",
+    "économie de l'attention",
+    "cognitive warfare",
+    "opérations d'influence",
+    "deepfake"
+   ],
+   "echos": [
+    "guerre_zone_grise",
+    "biais_cognitifs",
+    "dystopies",
+    "democratie_erosion"
+   ],
+   "notions": [
+    {
+     "nom": "Économie de l'attention",
+     "definition": "Constat que l'attention disponible est la ressource rare que se disputent médias et plateformes."
+    },
+    {
+     "nom": "Effet de vérité illusoire",
+     "definition": "Une affirmation répétée paraît plus vraie, même quand on sait qu'elle est fausse."
+    },
+    {
+     "nom": "Guerre cognitive",
+     "definition": "Usage de l'information et des biais cognitifs pour influencer la perception et la décision d'un adversaire ou d'une population."
+    }
+   ],
+   "questions": [
+    "Quelle information as-tu crue cette semaine sans pouvoir citer sa source ?",
+    "Peut-on se protéger de l'influence sans se couper de l'information ?"
+   ]
+  },
+  {
+   "id": "emergence_complexite",
+   "titre": "Résilience, complexité et émergence",
+   "famille": "sciences",
+   "problematique": "Un système résilient est-il un système robuste, ou un système capable de se transformer sous le choc ?",
+   "mots_cles": [
+    "résilience",
+    "systèmes complexes",
+    "robustesse",
+    "antifragile",
+    "resilience engineering"
+   ],
+   "echos": [
+    "climat",
+    "commandement",
+    "revolution_ia"
+   ],
+   "notions": [
+    {
+     "nom": "Robustesse",
+     "definition": "Capacité à résister à un choc sans changer ; elle devient fragilité quand le choc dépasse ce qu'on avait prévu."
+    },
+    {
+     "nom": "Résilience",
+     "definition": "Capacité à absorber un choc, se réorganiser et poursuivre l'essentiel de sa fonction."
+    },
+    {
+     "nom": "Émergence",
+     "definition": "Propriété d'un ensemble qui n'existe pas dans ses éléments pris isolément : fourmilière, marché, cerveau."
+    }
+   ],
+   "questions": [
+    "Qu'est-ce qui, dans ton organisation, tient grâce à un seul point de passage ?",
+    "Vaut-il mieux prévenir tous les chocs ou apprendre à les absorber ?"
+   ]
+  },
+  {
+   "id": "climat",
+   "titre": "Climat, seuils de bascule et sécurité",
+   "famille": "sciences",
+   "problematique": "Le climat est-il un multiplicateur de menaces : peut-on adapter nos sociétés avant les points de bascule ?",
+   "mots_cles": [
+    "changement climatique",
+    "points de bascule",
+    "climate tipping points",
+    "sécurité climatique",
+    "sécheresse",
+    "climate security"
+   ],
+   "echos": [
+    "effet_rebond",
+    "emergence_complexite"
+   ],
+   "notions": [
+    {
+     "nom": "Point de bascule",
+     "definition": "Seuil au-delà duquel un système climatique change d'état de façon difficilement réversible."
+    },
+    {
+     "nom": "Multiplicateur de menaces",
+     "definition": "Facteur qui n'est pas la cause directe des conflits mais aggrave les tensions existantes : pénuries, migrations, instabilité."
+    },
+    {
+     "nom": "Atténuation et adaptation",
+     "definition": "Réduire les émissions d'un côté, s'ajuster aux effets déjà inévitables de l'autre : deux politiques distinctes, aux calendriers différents."
+    }
+   ],
+   "questions": [
+    "Quelle adaptation au climat ferais-tu avant qu'elle ne devienne obligatoire ?",
+    "Une armée doit-elle se préparer à un monde plus chaud, ou contribuer à le refroidir ?"
+   ]
+  },
+  {
+   "id": "territoire",
+   "titre": "Le retour du territoire et des frontières",
+   "famille": "geopolitique",
+   "problematique": "Dans un monde de flux, pourquoi la frontière et le territoire reviennent-ils au premier plan ?",
+   "mots_cles": [
+    "frontières",
+    "géopolitique du territoire",
+    "Arctique",
+    "borders geopolitics",
+    "souveraineté territoriale"
+   ],
+   "echos": [
+    "multipolarite",
+    "chine",
+    "liberte_securite"
+   ]
+  },
+  {
+   "id": "chine",
+   "titre": "Chine : puissance, modèle et rivalité",
+   "famille": "geopolitique",
+   "problematique": "La Chine peut-elle rattraper les États-Unis sans les affronter : le piège de Thucydide est-il une fatalité ?",
+   "mots_cles": [
+    "Chine puissance",
+    "Taïwan",
+    "piège de Thucydide",
+    "Xi Jinping",
+    "US-China rivalry",
+    "China technology"
+   ],
+   "echos": [
+    "multipolarite",
+    "dual_use",
+    "dilemme_securite",
+    "revolution_ia"
+   ],
+   "notions": [
+    {
+     "nom": "Piège de Thucydide",
+     "definition": "Thèse de Graham Allison : quand une puissance montante défie une puissance établie, la guerre est probable, comme entre Athènes et Sparte."
+    },
+    {
+     "nom": "Fusion civilo-militaire",
+     "definition": "Politique chinoise d'intégration de l'industrie civile et des capacités militaires."
+    },
+    {
+     "nom": "Découplage",
+     "definition": "Réduction volontaire des dépendances économiques et technologiques entre deux économies rivales."
+    }
+   ],
+   "questions": [
+    "Qu'est-ce qui distingue une rivalité d'une inimitié ?",
+    "Peut-on rester interdépendants et se préparer à s'affronter ?"
+   ]
+  },
+  {
+   "id": "ukraine",
+   "titre": "La guerre en Ukraine : ce qu'elle change",
+   "famille": "geopolitique",
+   "problematique": "L'Ukraine a-t-elle transformé la guerre, ou seulement révélé des constantes oubliées ?",
+   "mots_cles": [
+    "guerre en Ukraine",
+    "Ukraine front",
+    "Ukraine war lessons",
+    "artillerie et drones",
+    "Russie Ukraine"
+   ],
+   "echos": [
+    "doctrine_russe",
+    "robotisation",
+    "europe_defense",
+    "friction"
+   ],
+   "notions": [
+    {
+     "nom": "Guerre d'attrition",
+     "definition": "Conflit où l'on cherche à user les ressources de l'adversaire plus vite que les siennes, plutôt qu'à le manœuvrer."
+    },
+    {
+     "nom": "Transparence du champ de bataille",
+     "definition": "Drones, satellites et capteurs rendent visibles les concentrations de forces, donc vulnérables."
+    },
+    {
+     "nom": "Boucle de ciblage courte",
+     "definition": "Réduction du délai entre la détection d'une cible et la frappe, par la numérisation et le partage du renseignement."
+    }
+   ],
+   "questions": [
+    "Quelle leçon de ce conflit serait vraie dans n'importe quelle guerre ?",
+    "Une armée peut-elle apprendre pendant la guerre plus vite qu'avant elle ?"
+   ]
+  },
+  {
+   "id": "europe_defense",
+   "titre": "Défense européenne et alliances",
+   "famille": "geopolitique",
+   "problematique": "L'Europe peut-elle se défendre sans le parapluie américain, et à quel prix ?",
+   "mots_cles": [
+    "défense européenne",
+    "OTAN",
+    "article 5",
+    "autonomie stratégique",
+    "European defence",
+    "NATO"
+   ],
+   "echos": [
+    "ukraine",
+    "defense_economie",
+    "dissuasion",
+    "droit_international"
+   ],
+   "notions": [
+    {
+     "nom": "Article 5",
+     "definition": "Clause de l'OTAN selon laquelle une attaque contre un allié est considérée comme dirigée contre tous, chacun décidant des moyens de son soutien."
+    },
+    {
+     "nom": "Autonomie stratégique",
+     "definition": "Capacité d'agir seul, ou avec ses partenaires, sans dépendre des moyens d'autrui pour les décisions essentielles."
+    },
+    {
+     "nom": "Nation-cadre",
+     "definition": "Pays qui fournit l'ossature (commandement, moyens clés) d'une coalition, autour de laquelle les alliés plus petits s'intègrent."
+    }
+   ],
+   "questions": [
+    "Que faudrait-il avoir en propre pour ne plus dépendre d'un allié ?",
+    "Une alliance tient-elle par les garanties écrites ou par la confiance ?"
+   ]
+  },
+  {
+   "id": "moyen_orient",
+   "titre": "Moyen-Orient : ordres et désordres",
+   "famille": "geopolitique",
+   "problematique": "Un ordre régional stable est-il possible au Moyen-Orient, ou la compétition entre puissances locales rend-elle les crises permanentes ?",
+   "mots_cles": [
+    "Moyen-Orient",
+    "Iran",
+    "Israël Gaza",
+    "Golfe",
+    "Middle East",
+    "guerre par procuration"
+   ],
+   "echos": [
+    "multipolarite",
+    "dissuasion",
+    "droit_international"
+   ],
+   "notions": [
+    {
+     "nom": "Complexe de sécurité régional",
+     "definition": "Ensemble d'États dont les préoccupations de sécurité sont si liées qu'on ne peut les analyser séparément (Buzan et Wæver)."
+    },
+    {
+     "nom": "Guerre par procuration",
+     "definition": "Conflit où des puissances soutiennent des acteurs locaux plutôt que de s'affronter directement."
+    },
+    {
+     "nom": "État failli",
+     "definition": "État qui n'exerce plus le monopole de la violence légitime sur son territoire."
+    }
+   ],
+   "questions": [
+    "Quel acteur de la région gagne à la stabilité, et lequel à la crise ?",
+    "Une paix imposée de l'extérieur peut-elle durer ?"
+   ]
+  },
+  {
+   "id": "multipolarite",
+   "titre": "Ordre multipolaire et déclin de l'Occident",
+   "famille": "geopolitique",
+   "problematique": "Un monde sans puissance dominante est-il plus stable ou plus dangereux ?",
+   "mots_cles": [
+    "multipolarité",
+    "ordre mondial",
+    "Sud global",
+    "Global South",
+    "balance of power",
+    "déclin de l'Occident"
+   ],
+   "echos": [
+    "chine",
+    "territoire",
+    "europe_defense",
+    "moyen_orient"
+   ],
+   "notions": [
+    {
+     "nom": "Équilibre des puissances",
+     "definition": "Situation où aucune puissance ne domine, chacune freinant les autres ; certains théoriciens y voient une source de stabilité, d'autres de guerres."
+    },
+    {
+     "nom": "Polarité",
+     "definition": "Nombre de pôles de puissance dominants (unipolaire, bipolaire, multipolaire) ; elle décrit la structure du système international."
+    },
+    {
+     "nom": "Non-alignement",
+     "definition": "Politique d'États qui refusent d'adhérer à un bloc et négocient avec chacun."
+    }
+   ],
+   "questions": [
+    "Le « déclin de l'Occident » est-il un fait, un récit, ou les deux ?",
+    "Qui écrit les règles quand personne ne domine ?"
+   ]
+  },
+  {
+   "id": "technique_autonome",
+   "titre": "La technique est-elle autonome ?",
+   "famille": "philosophie",
+   "problematique": "La technique obéit-elle encore à nos fins, ou impose-t-elle les siennes ?",
+   "mots_cles": [
+    "Jacques Ellul",
+    "philosophie de la technique",
+    "technocritique",
+    "autonomie de la technique",
+    "technological determinism"
+   ],
+   "echos": [
+    "revolution_ia",
+    "dystopies",
+    "liberte_securite"
+   ]
+  },
+  {
+   "id": "montee_extremes",
+   "titre": "Violence mimétique et escalade",
+   "famille": "philosophie",
+   "problematique": "Comment arrêter une escalade où chacun croit seulement répondre à l'autre ?",
+   "mots_cles": [
+    "René Girard",
+    "désir mimétique",
+    "escalade",
+    "mimetic theory",
+    "représailles"
+   ],
+   "echos": [
+    "dissuasion",
+    "guerre_zone_grise",
+    "friction"
+   ]
+  },
+  {
+   "id": "liberte_securite",
+   "titre": "Liberté et sécurité",
+   "famille": "philosophie",
+   "problematique": "Jusqu'où une société peut-elle échanger de la liberté contre de la sécurité sans perdre ce qu'elle protège ?",
+   "mots_cles": [
+    "liberté et sécurité",
+    "surveillance de masse",
+    "libertés publiques",
+    "privacy",
+    "état d'urgence"
+   ],
+   "echos": [
+    "democratie_erosion",
+    "dystopies",
+    "technique_autonome"
+   ]
+  },
+  {
+   "id": "guerre_juste",
+   "titre": "Guerre juste et éthique de la force",
+   "famille": "philosophie",
+   "problematique": "Existe-t-il une guerre juste à l'ère des frappes de précision et des drones ?",
+   "mots_cles": [
+    "guerre juste",
+    "just war",
+    "Michael Walzer",
+    "éthique militaire",
+    "droit des conflits armés",
+    "jus in bello"
+   ],
+   "echos": [
+    "robotisation",
+    "droit_international",
+    "montee_extremes"
+   ],
+   "notions": [
+    {
+     "nom": "Jus ad bellum",
+     "definition": "Conditions qui rendent légitime le recours à la force : juste cause, autorité légitime, dernier recours, proportionnalité."
+    },
+    {
+     "nom": "Jus in bello",
+     "definition": "Règles de conduite pendant la guerre : distinction entre combattants et civils, proportionnalité, nécessité."
+    },
+    {
+     "nom": "Urgence suprême",
+     "definition": "Notion de Michael Walzer : situation où la survie d'une communauté est menacée au point de justifier d'enfreindre certaines règles ; elle reste très controversée."
+    }
+   ],
+   "questions": [
+    "La précision d'une arme rend-elle son emploi plus ou moins facile à justifier ?",
+    "Peut-on respecter les règles face à un adversaire qui les ignore ?"
+   ]
+  },
+  {
+   "id": "roseau_pensant",
+   "titre": "Pascal : grandeur et misère de l'homme",
+   "famille": "litterature",
+   "problematique": "Le divertissement nous protège-t-il de nous-mêmes, ou nous empêche-t-il de penser ?",
+   "mots_cles": [
+    "Pascal Pensées",
+    "divertissement pascalien",
+    "Montaigne",
+    "pari de Pascal",
+    "moralistes français"
+   ],
+   "echos": [
+    "memoire_oubli",
+    "biais_cognitifs",
+    "litterature_guerre"
+   ]
+  },
+  {
+   "id": "dystopies",
+   "titre": "Dystopies et totalitarismes",
+   "famille": "litterature",
+   "problematique": "Les dystopies du XXe siècle étaient-elles des avertissements ou des modes d'emploi ?",
+   "mots_cles": [
+    "dystopie",
+    "Huxley Le Meilleur des mondes",
+    "Orwell 1984",
+    "totalitarisme",
+    "Brave New World",
+    "littérature dystopique"
+   ],
+   "echos": [
+    "liberte_securite",
+    "technique_autonome",
+    "guerre_cognitive",
+    "democratie_erosion"
+   ],
+   "notions": [
+    {
+     "nom": "Dystopie",
+     "definition": "Récit d'une société imaginaire où une tendance actuelle, poussée à bout, produit un monde oppressant."
+    },
+    {
+     "nom": "Conditionnement",
+     "definition": "Dans Le Meilleur des mondes d'Aldous Huxley, la stabilité repose sur le plaisir et la standardisation plutôt que sur la terreur."
+    },
+    {
+     "nom": "Novlangue",
+     "definition": "Chez George Orwell (1984), langue appauvrie pour rendre certaines pensées impossibles à formuler."
+    }
+   ],
+   "questions": [
+    "Quel détail d'une dystopie t'a paru, un jour, déjà réel ?",
+    "Vaut-il mieux craindre l'oppression par la peur ou par le confort ?"
+   ]
+  },
+  {
+   "id": "litterature_guerre",
+   "titre": "Ce que la littérature sait de la guerre",
+   "famille": "litterature",
+   "problematique": "Que savent les romans de la guerre que les traités et les états-majors ignorent ?",
+   "mots_cles": [
+    "roman de guerre",
+    "Guerre et Paix Tolstoï",
+    "Saint-Exupéry",
+    "littérature et guerre",
+    "war novel"
+   ],
+   "echos": [
+    "friction",
+    "roseau_pensant",
+    "guerre_juste"
+   ],
+   "notions": [
+    {
+     "nom": "Point de vue",
+     "definition": "Le roman montre la guerre depuis l'expérience individuelle (confusion, peur, hasard), ce que les récits d'état-major effacent."
+    },
+    {
+     "nom": "Témoignage",
+     "definition": "Récit d'un témoin direct ; sa force tient à la proximité, sa limite à une vision partielle."
+    },
+    {
+     "nom": "Roman historique",
+     "definition": "Récit de fiction ancré dans des événements réels, qui cherche le sens vécu d'une époque."
+    }
+   ],
+   "questions": [
+    "Quelle scène de roman te dit mieux la guerre qu'un manuel ?",
+    "La fiction a-t-elle le droit de rendre la guerre belle ?"
+   ]
+  },
+  {
+   "id": "effet_rebond",
+   "titre": "Efficacité et effet rebond",
+   "famille": "economie",
+   "problematique": "Gagner en efficacité réduit-il la consommation, ou l'augmente-t-il, comme le suggère le paradoxe de Jevons ?",
+   "mots_cles": [
+    "effet rebond",
+    "paradoxe de Jevons",
+    "Jevons paradox",
+    "sobriété énergétique",
+    "centres de données"
+   ],
+   "echos": [
+    "revolution_ia",
+    "climat",
+    "mesure_cible"
+   ]
+  },
+  {
+   "id": "defense_economie",
+   "titre": "Économie de défense et réarmement",
+   "famille": "economie",
+   "problematique": "Peut-on se réarmer sans s'endetter : comment financer la défense sans sacrifier le reste ?",
+   "mots_cles": [
+    "budget de la défense",
+    "loi de programmation militaire",
+    "dette publique",
+    "industrie de défense",
+    "defence spending",
+    "économie de guerre"
+   ],
+   "echos": [
+    "dilemme_securite",
+    "europe_defense",
+    "finance_risque"
+   ],
+   "notions": [
+    {
+     "nom": "Loi de programmation militaire",
+     "definition": "Texte qui fixe pour plusieurs années les moyens financiers et capacitaires des armées françaises."
+    },
+    {
+     "nom": "Économie de guerre",
+     "definition": "Organisation de l'industrie pour produire plus vite et en plus grande série, avec des commandes garanties et des chaînes d'approvisionnement sécurisées."
+    },
+    {
+     "nom": "Effet d'éviction",
+     "definition": "Hausse d'une dépense publique qui prive d'autres usages, investissement privé ou autres dépenses publiques, de ressources."
+    }
+   ],
+   "questions": [
+    "Quelle dépense publique sacrifierais-tu pour une défense plus forte, si tu devais choisir ?",
+    "Un effort de défense soutenu pendant dix ans est-il un investissement ou un coût ?"
+   ]
+  },
+  {
+   "id": "finance_risque",
+   "titre": "Finance, IA et risque systémique",
+   "famille": "economie",
+   "problematique": "La finance numérique et l'IA diminuent-elles le risque ou le concentrent-elles en un seul point de défaillance ?",
+   "mots_cles": [
+    "risque systémique",
+    "finance non bancaire",
+    "stabilité financière",
+    "shadow banking",
+    "IA et finance",
+    "krach"
+   ],
+   "echos": [
+    "defense_economie",
+    "revolution_ia",
+    "emergence_complexite"
+   ],
+   "notions": [
+    {
+     "nom": "Risque systémique",
+     "definition": "Risque qu'une défaillance se propage à l'ensemble du système financier, par les liens entre acteurs."
+    },
+    {
+     "nom": "Défaillance de mode commun",
+     "definition": "Panne simultanée de systèmes qui reposent sur les mêmes modèles, données ou fournisseurs."
+    },
+    {
+     "nom": "Prêteur en dernier ressort",
+     "definition": "Institution, en général la banque centrale, qui fournit des liquidités en cas de panique pour éviter l'effondrement."
+    }
+   ],
+   "questions": [
+    "Qu'est-ce qui, dans ton épargne, dépend d'un seul maillon ?",
+    "Des modèles d'IA identiques chez tous les acteurs rendent-ils la crise plus probable ?"
+   ]
+  },
+  {
+   "id": "democratie_erosion",
+   "titre": "Démocraties : érosion et résistance",
+   "famille": "societe",
+   "problematique": "Les démocraties meurent-elles par coup d'État ou par érosion lente, et comment s'en protéger ?",
+   "mots_cles": [
+    "érosion démocratique",
+    "recul démocratique",
+    "democratic backsliding",
+    "autocratie",
+    "état de droit",
+    "populisme"
+   ],
+   "echos": [
+    "liberte_securite",
+    "guerre_cognitive",
+    "dystopies"
+   ],
+   "notions": [
+    {
+     "nom": "Recul démocratique",
+     "definition": "Affaiblissement progressif des contre-pouvoirs et des règles électorales par des dirigeants élus, sans rupture spectaculaire."
+    },
+    {
+     "nom": "Contre-pouvoir",
+     "definition": "Institution, comme la justice, la presse ou le parlement, capable de limiter le pouvoir exécutif."
+    },
+    {
+     "nom": "Fenêtre d'Overton",
+     "definition": "Éventail des idées jugées acceptables à un moment donné dans le débat public."
+    }
+   ],
+   "questions": [
+    "Quel contre-pouvoir te paraît aujourd'hui le plus fragile ?",
+    "Une démocratie peut-elle défendre ses règles sans les suspendre ?"
+   ]
+  },
+  {
+   "id": "droit_international",
+   "titre": "Droit international et usage de la force",
+   "famille": "societe",
+   "problematique": "Le droit international protège-t-il encore contre la force, ou ne consacre-t-il que le rapport de forces ?",
+   "mots_cles": [
+    "droit international",
+    "Charte des Nations unies",
+    "légitime défense",
+    "article 51",
+    "international law",
+    "Cour pénale internationale"
+   ],
+   "echos": [
+    "guerre_juste",
+    "europe_defense",
+    "guerre_zone_grise"
+   ],
+   "notions": [
+    {
+     "nom": "Légitime défense",
+     "definition": "Droit d'un État de répondre à une agression armée, reconnu par l'article 51 de la Charte de l'ONU, en attendant l'action du Conseil de sécurité."
+    },
+    {
+     "nom": "Article 42-7",
+     "definition": "Clause du traité sur l'Union européenne : un État membre attaqué reçoit l'aide et l'assistance de ses partenaires par tous les moyens en leur pouvoir."
+    },
+    {
+     "nom": "Coutume internationale",
+     "definition": "Pratique générale acceptée comme étant le droit, qui lie les États même sans traité."
+    }
+   ],
+   "questions": [
+    "Une règle que personne ne peut faire respecter est-elle encore une règle ?",
+    "Qui décide qu'une coutume est née : les États, les juges, ou les faits ?"
+   ]
+  },
+  {
+   "id": "chanson_memoire",
+   "titre": "Chanson populaire et mémoire collective",
+   "famille": "musique",
+   "problematique": "Pourquoi certaines chansons deviennent-elles des archives de leur époque ?",
+   "mots_cles": [
+    "histoire de la chanson",
+    "chanson française",
+    "histoire du rock",
+    "music history",
+    "anecdotes musique",
+    "tubes"
+   ],
+   "echos": [
+    "musique_performance",
+    "memoire_oubli",
+    "litterature_guerre"
+   ],
+   "notions": [
+    {
+     "nom": "Tube",
+     "definition": "Chanson au succès massif et rapide, mesuré par les ventes ou les classements."
+    },
+    {
+     "nom": "Standard",
+     "definition": "Morceau suffisamment repris et connu pour entrer dans un répertoire commun."
+    },
+    {
+     "nom": "Mémoire collective",
+     "definition": "Ensemble de souvenirs partagés par un groupe, que la musique ancre dans des dates et des émotions."
+    }
+   ],
+   "questions": [
+    "Quelle chanson te ramène à une date précise, et pourquoi celle-là ?",
+    "Une reprise peut-elle surpasser l'original ?"
+   ]
+  },
+  {
+   "id": "musique_performance",
+   "titre": "Musique, effort et performance intellectuelle",
+   "famille": "musique",
+   "problematique": "La musique améliore-t-elle l'effort et la concentration, ou seulement la perception de l'effort ?",
+   "mots_cles": [
+    "musique et sport",
+    "musique et concentration",
+    "psychologie de la musique",
+    "tempo course à pied",
+    "music and performance"
+   ],
+   "echos": [
+    "memoire_oubli",
+    "chanson_memoire",
+    "biais_cognitifs"
+   ],
+   "notions": [
+    {
+     "nom": "Synchronisation au tempo",
+     "definition": "Caler son rythme, pas ou respiration, sur celui de la musique ; elle peut réduire l'effort perçu."
+    },
+    {
+     "nom": "Effet Mozart",
+     "definition": "Idée populaire selon laquelle écouter Mozart rendrait plus intelligent ; les études montrent au mieux un effet bref et modeste, lié à l'humeur et à l'éveil."
+    },
+    {
+     "nom": "Charge cognitive",
+     "definition": "Quantité de ressources mentales mobilisées par une tâche ; une musique avec paroles peut en saturer certaines, par exemple pour la lecture."
+    }
+   ],
+   "questions": [
+    "Quel tempo te donne envie de courir, et lequel te fait lire ?",
+    "Écouter de la musique pendant l'effort aide-t-il à aller plus loin ou à moins sentir la fatigue ?"
+   ]
+  }
+ ]
+}
