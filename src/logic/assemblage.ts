@@ -1,4 +1,6 @@
-// Assemblage d'une course de 60 ± 3 min, portage de internal/plan/assemblage.go.
+import { mulberry32 } from './hasard';
+
+// Assemblage d'une course de durée choisie (20 à 120 min, tolérance ± 5 %), portage de internal/plan/assemblage.go.
 
 /** Morceau ou épisode réellement renvoyé par l'API. */
 export interface Candidat {
@@ -24,6 +26,8 @@ export interface Entrees {
   echo?: Candidat | null; // morceau qui fermait la course précédente
   morceaux_theme: Candidat[]; fonds: Candidat[]; exclus: Set<string>;
   morceau_max_ms: number; // 0 : sans limite
+  intermede_estime_ms?: number; // durée estimée d'un intermède (4 min par défaut)
+  max_morceaux_retour?: number; // morceaux au plus dans le retour au calme (8 par défaut)
 }
 
 export interface Plan { elements: Element[]; total_ms: number; blocs_vides: string[] }
@@ -42,6 +46,22 @@ const INTERMEDE_ESTIME_MS = 4 * 60 * 1000;
  * long pour le temps restant est remplacé par le suivant : rien n'est coupé.
  */
 export function assembler(e: Entrees): Plan {
+  // Variante 0 : choix glouton d'origine (identique à la version 1.0). Si le retour au calme ne peut plus
+  // atteindre la fenêtre (cas fréquent des courses courtes, à tolérance de ± 1 min), on rejoue avec d'autres
+  // épisodes et intermèdes, tirés de façon reproductible parmi les meilleurs candidats.
+  let derniere: ErreurAjustement | null = null;
+  for (let v = 0; v < VARIANTES; v++) {
+    try { return assemblerVariante(e, v); }
+    catch (err) { if (!(err instanceof ErreurAjustement)) throw err; derniere = err; }
+  }
+  throw derniere ?? new ErreurAjustement();
+}
+
+const VARIANTES = 60;
+
+function assemblerVariante(e: Entrees, variante: number): Plan {
+  const r = variante > 0 ? mulberry32(variante * 7919) : null;
+  const parmi = <T,>(l: T[], n: number): T | undefined => (r && l.length > 1 ? l[Math.floor(r() * Math.min(l.length, n))] : l[0]);
   const p: Plan = { elements: [], total_ms: 0, blocs_vides: [] };
   const utilises = new Set<string>(e.exclus);
   const ajouter = (c: Candidat, bloc: string, libelle: string) => {
@@ -65,14 +85,14 @@ export function assembler(e: Entrees): Plan {
   let parole = 0;
   e.blocs.forEach((b, i) => {
     const restants = e.blocs.length - i - 1;
-    const reserve = restants * INTERMEDE_ESTIME_MS + e.retour_calme_min_ms;
+    const reserve = restants * (e.intermede_estime_ms ?? INTERMEDE_ESTIME_MS) + e.retour_calme_min_ms;
     const budget = Math.min(max - p.total_ms - reserve, e.parole_max_ms - parole);
-    const c = (e.episodes[b.id] ?? []).find((c) => !utilises.has(c.uri) && c.duree_ms >= b.min_ms && c.duree_ms <= b.max_ms && c.duree_ms <= budget);
+    const c = parmi((e.episodes[b.id] ?? []).filter((c) => !utilises.has(c.uri) && c.duree_ms >= b.min_ms && c.duree_ms <= b.max_ms && c.duree_ms <= budget), 5);
     if (!c) { p.blocs_vides.push(b.id); return; }
     ajouter(c, b.id, b.libelle);
     parole += c.duree_ms;
     if (restants > 0) {
-      const m = musique().find((m) => p.total_ms + m.duree_ms + e.retour_calme_min_ms <= max);
+      const m = parmi(musique().filter((m) => p.total_ms + m.duree_ms + e.retour_calme_min_ms <= max), 4);
       if (m) ajouter(m, 'intermede', 'Intermède');
     }
   });
@@ -82,7 +102,7 @@ export function assembler(e: Entrees): Plan {
   const haut = max - p.total_ms;
   if (haut <= 0) throw new ErreurAjustement('dépassement avant le retour au calme');
   if (bas < e.retour_calme_min_ms) bas = e.retour_calme_min_ms;
-  const choix = sousEnsemble(musique(), bas, haut, e.cible_ms - p.total_ms, 8);
+  const choix = sousEnsemble(musique(), bas, haut, e.cible_ms - p.total_ms, e.max_morceaux_retour ?? 8);
   if (!choix) throw new ErreurAjustement();
   for (const c of choix) ajouter(c, 'retour_au_calme', 'Retour au calme');
   if (p.total_ms < e.cible_ms - e.tolerance_ms || p.total_ms > max) throw new ErreurAjustement();

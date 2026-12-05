@@ -8,7 +8,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== self.location.origin) return; // Spotify : réseau direct
-  if (u.pathname.endsWith('/interets.json')) { // profil : réseau d'abord, cache en secours
+  if (u.pathname.endsWith('/interets.json') || u.pathname.endsWith('/rubriques.json')) { // profil et rubriques : réseau d'abord, cache en secours
     e.respondWith(fetch(e.request).then((r) => { const c = r.clone(); caches.open(VERSION).then((k) => k.put(e.request, c)); return r; }).catch(() => caches.match(e.request)));
     return;
   }

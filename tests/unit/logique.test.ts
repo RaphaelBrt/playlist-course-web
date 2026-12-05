@@ -11,7 +11,7 @@ import { Client } from '../../src/logic/spotify';
 import { creer, preparer } from '../../src/logic/course';
 import { fauxSpotify, fetchFaux } from '../fake/fauxSpotify';
 
-const cfg = () => analyser(JSON.parse(readFileSync('public/interets.json', 'utf8')));
+const cfg = () => analyser(JSON.parse(readFileSync('public/interets.json', 'utf8')), JSON.parse(readFileSync('public/rubriques.json', 'utf8')));
 const MIN = 57 * 60000, MAX = 63 * 60000;
 
 describe('PKCE (RFC 7636)', () => {

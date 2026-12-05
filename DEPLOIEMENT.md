@@ -22,6 +22,12 @@ Gardez `http://127.0.0.1:8888/callback` pour le programme en ligne de commande. 
 
 Glissez-déposez `dist/site/` dans « Direct Upload » (Cloudflare Pages) ou « Deploy manually » (Netlify). HTTPS est fourni. Ajoutez l'URI à Spotify (§ 1).
 
+## 2c. Mise à jour d'un site déjà publié (version 1.1)
+
+Le service worker met en cache les fichiers sous un nom qui contient la version (`pc-1.1.0-…`) : un nouveau déploiement remplace l'ancien cache à la première ouverture en ligne. `interets.json` et `rubriques.json` sont lus réseau d'abord, donc une modification des rubriques n'exige pas de vider le cache. Si l'ancienne version s'affiche encore : fermer complètement l'app (ou l'onglet Safari), la rouvrir en ligne, puis recharger une fois.
+
+À la première ouverture, l'historique de la version 1.0 est migré et sauvegardé (`pc.historique.v1`) ; l'URI de redirection Spotify ne change pas.
+
 ## 3. Sur l'iPhone
 
 Safari → l'adresse → **Partager** → **Sur l'écran d'accueil**. Ouvrez l'app depuis l'icône, puis **Réglages** : collez le Client ID (une fois) et **Se connecter à Spotify** depuis l'app installée (l'app installée a son propre stockage, distinct de Safari).

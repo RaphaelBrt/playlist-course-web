@@ -26,7 +26,8 @@ function serviceWorker(): Plugin {
       const liste = fichiers.filter((f) => f !== 'sw.js' && f !== 'config.js').sort();
       const h = createHash('sha256'); for (const f of liste) h.update(f).update(readFileSync(join(dist, f)));
       const modele = readFileSync('src/sw.js', 'utf8');
-      writeFileSync(join(dist, 'sw.js'), modele.replace('__VERSION__', h.digest('hex').slice(0, 12)).replace('__FICHIERS__', JSON.stringify(['./', ...liste.map((f) => './' + f)])));
+      const version = JSON.parse(readFileSync('package.json', 'utf8')).version as string; // la version du paquet est dans le nom du cache : un nouveau déploiement purge l'ancien
+      writeFileSync(join(dist, 'sw.js'), modele.replace('__VERSION__', `${version}-${h.digest('hex').slice(0, 12)}`).replace('__FICHIERS__', JSON.stringify(['./', ...liste.map((f) => './' + f)])));
     },
   };
 }

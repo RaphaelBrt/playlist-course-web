@@ -11,6 +11,7 @@ export interface Donnees {
   numero: number; date: Date; choix: Choix; precedente?: Course; rappels: Rappel[];
   plan: Plan; total_ms: number; total_relu: boolean; playlist_url?: string;
   apercu: boolean; marche: string; lu_le: Date; problemes?: string[]; journal?: string[];
+  cible_min?: number; tolerance_min?: number; mode?: 'auto' | 'choix' | 'aleatoire';
 }
 
 export const num3 = (n: number) => String(n).padStart(3, '0');
@@ -44,7 +45,7 @@ export function nomPlaylist(d: Pick<Donnees, 'numero' | 'choix' | 'date'>): stri
 /** Description d'une ligne, 300 caractères au plus. */
 export function description(d: Pick<Donnees, 'choix' | 'precedente'>): string {
   const t = d.choix.theme;
-  let s = `Paradoxe : ${t.paradoxe} Concepts : ${d.choix.concepts.map((c) => c.nom).join(', ')}. Question : ${d.choix.question}`;
+  let s = `Problématique : ${t.paradoxe} Concepts : ${d.choix.concepts.map((c) => c.nom).join(', ')}. Question : ${d.choix.question}`;
   if (d.precedente) s += ` Écho : course ${num3(d.precedente.numero)}, ${d.precedente.theme_titre}.`;
   s = s.replace(/[\r\n]/g, ' ').replace(/</g, '‹').replace(/>/g, '›');
   return tronquer(s, 300);
@@ -69,6 +70,13 @@ export function echoMusical(d: Pick<Donnees, 'precedente' | 'plan'>): string {
   const e = d.plan.elements[0];
   if (e.uri !== p.motif.uri) return '';
   return `« ${e.nom} » (${e.auteur}) fermait la course ${num3(p.numero)} et ouvre celle-ci.`;
+}
+
+export const dureeCourte = (min: number) => min >= 60 ? `${Math.floor(min / 60)} h${min % 60 ? ' ' + String(min % 60).padStart(2, '0') : ''}` : `${min} min`;
+
+/** Graduations de l'axe : le plus petit pas (5, 10, 15, 20, 30 min…) donnant au plus 5 repères. */
+export function pasGraduation(maxMin: number): number {
+  return [5, 10, 15, 20, 30, 60].find((p) => Math.floor(maxMin / p) + 1 <= 5) ?? 60;
 }
 
 export function passage(c: Choix): string {
@@ -100,8 +108,10 @@ export function texte(d: Donnees): string {
   const L: string[] = [];
   if (d.apercu) L.push('> APERÇU — playlist non créée.', '');
   L.push(`# Course ${num3(d.numero)} — ${d.choix.theme.titre} — ${dateFr(d.date)}`, '');
-  L.push(`Thème : ${d.choix.theme.titre} (${d.choix.theme.famille}, ${passage(d.choix)})`, '');
-  L.push('## Paradoxe', d.choix.theme.paradoxe, '');
+  L.push(`Rubrique : ${d.choix.theme.titre} (${d.choix.theme.famille}, ${passage(d.choix)})`);
+  if (d.cible_min) L.push(`Durée choisie : ${d.cible_min} min (± ${d.tolerance_min ?? 0} min)`);
+  L.push('');
+  L.push('## Problématique', d.choix.theme.paradoxe, '');
   L.push('## Trois concepts à retenir');
   d.choix.concepts.forEach((c, i) => L.push(`${i + 1}. ${c.nom} — ${c.definition}`));
   L.push('', '## Question pendant la course', d.choix.question, '');

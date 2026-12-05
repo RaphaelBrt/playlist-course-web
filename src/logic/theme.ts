@@ -8,13 +8,29 @@ function lies(a: Theme, b: Theme): boolean {
   return a.echos.includes(b.id) || b.echos.includes(a.id);
 }
 
+export interface OptionsTheme {
+  force?: string;          // identifiant imposé
+  pool?: string[];         // rubriques candidates (vide ou absent : toutes)
+  aleatoire?: boolean;     // tirage pondéré au lieu de la rotation déterministe
+  rng?: () => number;      // générateur uniforme [0,1), injectable pour les tests
+}
+
+/** Poids du tirage : rappel dû > rubrique neuve > rubrique pas encore due (seulement si rien n'est dû ni neuf). */
+export function poidsTirage(passages: number, depuis: number, ecart: number, aucuneEligible: boolean): number {
+  const eligible = passages === 0 || depuis >= ecart;
+  if (eligible && passages > 0) return 3 + Math.min(depuis - ecart, 8) * 0.25;
+  if (eligible) return 2;
+  return aucuneEligible ? 1 / (1 + Math.max(0, ecart - depuis)) : 0;
+}
+
 /**
- * Un thème déjà vu redevient éligible après espacement[passages] courses ;
- * un rappel dû passe avant un thème neuf ; on préfère un thème lié (écho)
- * au précédent, d'une autre famille ; jamais deux fois de suite le même thème.
- * Déterministe pour un historique donné.
+ * Une rubrique déjà vue redevient éligible après espacement[passages] courses ;
+ * un rappel dû passe avant une rubrique neuve ; on préfère une rubrique liée (écho)
+ * à la précédente, d'une autre famille ; jamais deux fois de suite la même (sauf si c'est la seule candidate).
+ * Déterministe pour un historique donné ; avec « aleatoire », tirage pondéré qui respecte le même espacement.
  */
-export function choisirTheme(cfg: Config, h: Historique, force = ''): Choix {
+export function choisirTheme(cfg: Config, h: Historique, options: string | OptionsTheme = ''): Choix {
+  const o: OptionsTheme = typeof options === 'string' ? { force: options } : options;
   const n = h.courses.length;
   const passages = new Map<string, number>(), dernier = new Map<string, number>();
   h.courses.forEach((c, i) => { passages.set(c.theme_id, (passages.get(c.theme_id) ?? 0) + 1); dernier.set(c.theme_id, i); });
@@ -24,9 +40,9 @@ export function choisirTheme(cfg: Config, h: Historique, force = ''): Choix {
     const p = (passages.get(t.id) ?? 0) + 1;
     return { theme: t, passage: p, raison, concepts: conceptsDuPassage(t, p), question: t.questions[(p - 1) % t.questions.length] };
   };
-  if (force) {
-    const t = themeParId(cfg, force);
-    if (!t) throw new Error(`Thème inconnu : « ${force} ».`);
+  if (o.force) {
+    const t = themeParId(cfg, o.force);
+    if (!t) throw new Error(`Thème inconnu : « ${o.force} ».`);
     return construire(t, 'thème imposé');
   }
   const esp = cfg.espacement_courses;
@@ -35,12 +51,35 @@ export function choisirTheme(cfg: Config, h: Historique, force = ''): Choix {
     if (p === 0) return 0;
     return p >= esp.length ? esp[esp.length - 1] : esp[p];
   };
+  const voulus = new Set(o.pool ?? []);
+  let candidats = cfg.themes.filter((t) => voulus.size === 0 || voulus.has(t.id));
+  if (!candidats.length) throw new Error('Aucune rubrique sélectionnée n’existe dans le profil.');
+  if (candidats.length > 1 && prec) candidats = candidats.filter((t) => t.id !== prec.id);
+  const depuisDe = (t: Theme) => dernier.has(t.id) ? n - (dernier.get(t.id) as number) : n + 1000;
+  const eligibleT = (t: Theme) => { const p = passages.get(t.id) ?? 0; return p === 0 || depuisDe(t) >= ecart(t.id); };
+
+  if (o.aleatoire) {
+    const aucune = !candidats.some(eligibleT);
+    const poids = candidats.map((t) => {
+      let w = poidsTirage(passages.get(t.id) ?? 0, depuisDe(t), ecart(t.id), aucune);
+      if (prec && w > 0) { if (lies(prec, t)) w *= 1.5; if (t.famille === prec.famille) w *= 0.6; }
+      return w;
+    });
+    const somme = poids.reduce((a, b) => a + b, 0);
+    let x = (o.rng ?? Math.random)() * somme, i = 0;
+    while (i < candidats.length - 1 && (x -= poids[i]) >= 0) i++;
+    while (poids[i] === 0 && i > 0) i--; // garde-fou numérique : jamais une rubrique de poids nul
+    const t = candidats[i], p = passages.get(t.id) ?? 0;
+    const r = p === 0 ? 'nouvelle rubrique' : eligibleT(t) ? `rappel espacé (passage ${p + 1}, ${depuisDe(t)} courses après le précédent)` : 'aucune rubrique éligible : la moins en retard';
+    return construire(t, `tirage aléatoire pondéré : ${r}`);
+  }
+
   let meilleur: Theme | undefined, meilleurScore = -(2 ** 30) * 100, raison = '';
-  cfg.themes.forEach((t, i) => {
-    if (prec && t.id === prec.id) return;
+  candidats.forEach((t) => {
+    const i = cfg.themes.indexOf(t);
     const p = passages.get(t.id) ?? 0;
-    const depuis = dernier.has(t.id) ? n - (dernier.get(t.id) as number) : n + 1000;
-    const eligible = p === 0 || depuis >= ecart(t.id);
+    const depuis = depuisDe(t);
+    const eligible = eligibleT(t);
     let score: number, r: string;
     if (eligible && p > 0) { score = 1000 + (depuis - ecart(t.id)); r = `rappel espacé (passage ${p + 1}, ${depuis} courses après le précédent)`; }
     else if (eligible) { score = 800; r = 'nouveau thème'; }

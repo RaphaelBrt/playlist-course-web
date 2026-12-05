@@ -12,6 +12,7 @@ export function fauxSpotify(cfg: Config, maintenant: Date) {
   const playlists = new Map<string, string[]>();
   const defis = new Map<string, string>();
   const requetes: string[] = [];
+  const urls: string[] = []; // URL complètes, pour vérifier limit et market
   let n = 0;
   const id = (p: string) => `${p}${(++n).toString(36).padStart(6, '0')}`;
   const morceaux = [...cfg.musique_generale, ...cfg.themes.flatMap((t) => t.musique)];
@@ -41,7 +42,7 @@ export function fauxSpotify(cfg: Config, maintenant: Date) {
 
   function traiter(methode: string, url: string, headers: Record<string, string>, corps: string): Reponse {
     const u = new URL(url);
-    requetes.push(`${methode} ${u.host}${u.pathname}`);
+    requetes.push(`${methode} ${u.host}${u.pathname}`); urls.push(url);
     if (u.host === 'accounts.spotify.com' && u.pathname === '/api/token') {
       const f = new URLSearchParams(corps);
       if (f.get('grant_type') === 'authorization_code') {
@@ -83,7 +84,7 @@ export function fauxSpotify(cfg: Config, maintenant: Date) {
     }
     return { status: 404, body: { error: { status: 404, message: 'Service invalid' } } };
   }
-  return { traiter, defis, requetes, playlists };
+  return { traiter, defis, requetes, urls, playlists };
 }
 
 /** fetch() branché sur le faux serveur, pour les tests unitaires. */

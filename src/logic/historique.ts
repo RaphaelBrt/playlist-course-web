@@ -6,6 +6,8 @@ export interface Course {
   passage: number; concepts: string[]; definitions: string[]; question: string;
   playlist_id: string; playlist_url: string; duree_ms: number;
   elements: ElementHisto[]; motif?: ElementHisto | null;
+  /** Ajoutés en 1.1 (facultatifs : absents des historiques du programme Mac/Windows et de la version 1.0). */
+  duree_cible_min?: number; mode?: 'auto' | 'choix' | 'aleatoire'; ancien_theme_id?: string;
 }
 export interface Historique { courses: Course[] }
 
