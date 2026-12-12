@@ -24,10 +24,11 @@ const cours = (numero: number, theme_id: string, extra: Partial<Course> = {}): C
 
 describe('Rubriques publiées', () => {
   const R = brutRubriques();
-  it('de 25 à 45 rubriques en familles, problématique en question, 3 à 6 mots-clés, identifiants uniques', () => {
+  it('de 25 à 60 rubriques en familles, problématique en question, 3 à 6 mots-clés, identifiants uniques', () => {
     expect(R.rubriques.length).toBeGreaterThanOrEqual(25);
-    expect(R.rubriques.length).toBeLessThanOrEqual(45);
+    expect(R.rubriques.length).toBeLessThanOrEqual(60);
     expect(R.familles.length).toBeGreaterThanOrEqual(7);
+    expect(R.rubriques.length).toBe(49);
     const ids = new Set<string>();
     for (const r of R.rubriques) {
       expect(ids.has(r.id)).toBe(false); ids.add(r.id);
@@ -37,6 +38,25 @@ describe('Rubriques publiées', () => {
       expect(r.mots_cles.length).toBeLessThanOrEqual(6);
       for (const e of r.echos ?? []) expect(R.rubriques.some((x: any) => x.id === e)).toBe(true);
     }
+  });
+  it('1.2 : famille « Puissance aérospatiale », 7 rubriques complémentaires, aucun identifiant 1.1 supprimé ni déplacé de famille', () => {
+    const ids1_1 = ["dissuasion", "dilemme_securite", "friction", "systeme_ennemi", "doctrine_russe", "robotisation", "puissance_aerienne", "guerre_zone_grise", "commandement", "exponentielle", "dual_use", "espace", "revolution_ia", "quantique", "cyber", "alignement_ia", "memoire_oubli", "mesure_cible", "biais_cognitifs", "guerre_cognitive", "emergence_complexite", "climat", "territoire", "chine", "ukraine", "europe_defense", "moyen_orient", "multipolarite", "technique_autonome", "montee_extremes", "liberte_securite", "guerre_juste", "roseau_pensant", "dystopies", "litterature_guerre", "effet_rebond", "defense_economie", "finance_risque", "democratie_erosion", "droit_international", "chanson_memoire", "musique_performance"];
+    const ids = R.rubriques.map((r: any) => r.id);
+    for (const id of ids1_1) expect(ids).toContain(id); // compatibilité localStorage : aucun identifiant perdu
+    const fam = R.familles.find((f: any) => f.id === 'aerospatial');
+    expect(fam.libelle).toBe('Puissance aérospatiale');
+    const nouvelles = R.rubriques.filter((r: any) => r.famille === 'aerospatial');
+    expect(nouvelles.map((r: any) => r.id).sort()).toEqual(['aero_c2_m2mc', 'aero_cycle_activite', 'aero_doctrine', 'aero_drones_masse', 'aero_espace_operations', 'aero_haute_intensite', 'aero_iamd']);
+    for (const r of nouvelles) { expect(ids1_1).not.toContain(r.id); expect(r.notions.length).toBeGreaterThanOrEqual(3); expect(r.questions.length).toBeGreaterThanOrEqual(2); }
+    expect(R.rubriques.filter((r: any) => r.famille !== 'aerospatial').map((r: any) => r.id)).toEqual(ids1_1); // ordre et familles d'origine intacts
+    const c = cfg();
+    expect(c.familles!.map((f) => f.id)).toContain('aerospatial');
+    expect(c.themes.filter((t) => t.famille === 'aerospatial').length).toBe(7);
+    // le thème aléatoire peut tomber sur la nouvelle famille et reste déterministe pour une graine donnée
+    const toutes = c.themes.filter((t) => t.famille === 'aerospatial').map((t) => t.id);
+    const tires = new Set<string>();
+    for (let i = 1; i <= 400; i++) { tires.add(choisirTheme(c, historiqueVide(), { pool: toutes, aleatoire: true, rng: mulberry32(i) }).theme.id); }
+    expect([...tires].sort()).toEqual(toutes.sort());
   });
   it('contient les rubriques citées par Raphaël', () => {
     const ids = R.rubriques.map((r: any) => r.id);
@@ -54,7 +74,7 @@ describe('Rubriques publiées', () => {
   });
   it('confidentialité : aucune mention interne, aucun titre de note (si un clone du vault est fourni par VAULT_RO)', () => {
     const brut = readFileSync('public/rubriques.json', 'utf8');
-    for (const mot of ['BA 105', 'BA105', 'Intradef', 'Évreux', 'Evreux', 'Satevis', 'second cerveau', 'vault', 'ma thèse', 'mon mémoire', 'SNT', 'Sigma2']) expect(brut.toLowerCase()).not.toContain(mot.toLowerCase());
+    for (const mot of ['BA 105', 'BA105', 'Intradef', 'Évreux', 'Evreux', 'Satevis', 'second cerveau', 'vault', 'ma thèse', 'mon mémoire', 'SNT', 'Sigma2', 'EMAAE', 'été 2027', 'bureau emploi', 'carrière', 'Briant', 'Raphaël', 'colonel', 'commandant de base']) expect(brut.toLowerCase()).not.toContain(mot.toLowerCase());
     const vault = process.env.VAULT_RO;
     if (vault && existsSync(vault)) {
       const racine = join(vault, '3_RESSOURCES', '31_Notes permanentes');

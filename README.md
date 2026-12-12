@@ -2,6 +2,12 @@
 
 Web app installable (PWA) qui porte le programme `playlist-course` : une course, une playlist Spotify dont **la durée se choisit de 20 min à 2 h** (pas de 5 min, 60 min par défaut), construite sur une **rubrique** problématisée (échauffement, actualité de moins de 30 jours avec repli à 90, idées, culture, intermèdes, retour au calme), en rotation espacée (4, 8, 16), écho musical, question de liaison, rappels n−1/n−3/n−7, aucun épisode rediffusé, marché FR, relecture de la playlist après création, fiche imprimable A4.
 
+## Version 1.2 : famille « Puissance aérospatiale »
+
+- **49 rubriques en 10 familles** : une nouvelle famille, « Puissance aérospatiale », regroupe 7 rubriques sur l'emploi opérationnel de la puissance aérienne et spatiale : doctrine d'emploi air-espace (France et OTAN) ; entrée en premier, SEAD/DEAD et espace aérien contesté ; défense aérienne et antimissile intégrée (IAMD) ; commandement et opérations multi-milieux multi-champs ; espace militaire et opérations spatiales ; drones, masse et attrition dans le combat aérien ; activité, préparation opérationnelle, MCO et ressources humaines. Chacune pose une question, avec 6 mots-clés FR/EN pour la recherche d'émissions.
+- **Aucun identifiant existant n'est modifié** (historique et réglages conservés tels quels) ; quelques renvois réciproques (« échos ») relient les rubriques voisines à la nouvelle famille.
+- Famille, titres et problématiques viennent de `public/rubriques.json` : le code n'a pas changé.
+
 ## Version 1.1 : durée et rubriques au choix
 
 - **Durée** : curseur, boutons − / + et durées usuelles (20 min, 30 min, 45 min, 1 h, 1 h 30, 2 h). Le canevas de référence (60 min) est mis à l'échelle : échauffement, parole maximale, durée des blocs et retour au calme proportionnels ; tolérance de ± 5 % (au moins 1 min : 60 min = ± 3 min, 20 min = ± 1 min, 120 min = ± 6 min). En dessous de 30 min, le bloc « culture » est omis (deux blocs parlés). Fraîcheur des actualités (30 jours, repli 90) et limite de 9 min par morceau inchangées.

@@ -125,6 +125,22 @@ test('réglage durée et rubriques, course complète contre un faux Spotify (don
   await verifierCiblesTactiles(page);
   await page.screenshot({ path: `${CAPTURES}/375-reglage-rubriques.png`, fullPage: true });
 
+  // ---- 1.2 : famille « Puissance aérospatiale » (7 rubriques), visible sur iPhone 375 px
+  const fa = page.locator('details.famille[data-fam="aerospatial"]');
+  await expect(fa.locator('> summary')).toContainText('Puissance aérospatiale');
+  await fa.locator('> summary').click();
+  await expect(fa.locator('.rub')).toHaveCount(7);
+  await expect(page.getByLabel(/Entrée en premier/)).toBeVisible();
+  await expect(page.getByLabel(/Défense aérienne et antimissile intégrée/)).toBeVisible();
+  await expect(page.getByLabel(/Commandement et opérations multi-milieux multi-champs/)).toBeVisible();
+  await fa.evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 8));
+  await verifierCiblesTactiles(page);
+  await page.waitForTimeout(300); // fin de l'animation du chevron
+  await page.screenshot({ path: `${CAPTURES}/375-puissance-aerospatiale.png` });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true); // pas de débordement horizontal
+  await fa.locator('> summary').click();
+  await expect(fa.locator('.rub').first()).toBeHidden();
+
   // Persistance des réglages entre deux lancements
   await page.reload();
   await expect(page.locator('#duree-val')).toHaveText('45 min');
