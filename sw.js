@@ -1,5 +1,5 @@
 // Service worker : l'app s'ouvre hors ligne. Rien de Spotify n'est jamais mis en cache.
-const VERSION = 'pc-1.1.0-5659e769a0cf';
+const VERSION = 'pc-1.2.0-8d3a72f5b936';
 const FICHIERS = ["./","./assets/barlow-condensed-latin-500-normal-BgYH2mbd.woff2","./assets/barlow-condensed-latin-600-normal-DepVgxBB.woff2","./assets/barlow-condensed-latin-700-normal-v1xN8_Wq.woff2","./assets/index--eJt5Lcd.css","./assets/index-D2dSW4HX.js","./assets/source-serif-4-latin-400-italic-0j97Jm6B.woff2","./assets/source-serif-4-latin-400-normal-DJ5YJwmz.woff2","./assets/source-serif-4-latin-600-normal-DouSKlru.woff2","./icons/apple-touch-icon.png","./icons/icone-192.png","./icons/icone-512.png","./icons/icone-maskable-512.png","./icons/icone.svg","./index.html","./interets.json","./manifest.webmanifest","./rubriques.json"];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FICHIERS)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => {

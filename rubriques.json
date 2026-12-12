@@ -7,6 +7,10 @@
    "libelle": "Stratégie et défense"
   },
   {
+   "id": "aerospatial",
+   "libelle": "Puissance aérospatiale"
+  },
+  {
    "id": "technologies",
    "libelle": "Technologies"
   },
@@ -165,7 +169,8 @@
     "ukraine",
     "puissance_aerienne",
     "alignement_ia",
-    "guerre_juste"
+    "guerre_juste",
+    "aero_drones_masse"
    ],
    "notions": [
     {
@@ -202,7 +207,10 @@
    "echos": [
     "systeme_ennemi",
     "robotisation",
-    "espace"
+    "espace",
+    "aero_haute_intensite",
+    "aero_iamd",
+    "aero_doctrine"
    ],
    "notions": [
     {
@@ -277,7 +285,8 @@
    "echos": [
     "friction",
     "biais_cognitifs",
-    "emergence_complexite"
+    "emergence_complexite",
+    "aero_c2_m2mc"
    ],
    "notions": [
     {
@@ -349,7 +358,8 @@
    "echos": [
     "dual_use",
     "dissuasion",
-    "puissance_aerienne"
+    "puissance_aerienne",
+    "aero_espace_operations"
    ]
   },
   {
@@ -1107,7 +1117,8 @@
    "echos": [
     "dilemme_securite",
     "europe_defense",
-    "finance_risque"
+    "finance_risque",
+    "aero_cycle_activite"
    ],
    "notions": [
     {
@@ -1310,6 +1321,273 @@
    "questions": [
     "Quel tempo te donne envie de courir, et lequel te fait lire ?",
     "Écouter de la musique pendant l'effort aide-t-il à aller plus loin ou à moins sentir la fatigue ?"
+   ]
+  },
+  {
+   "id": "aero_doctrine",
+   "titre": "Doctrine d'emploi air-espace : France et OTAN",
+   "famille": "aerospatial",
+   "problematique": "Une doctrine d'emploi aérospatiale peut-elle concilier souveraineté nationale et interopérabilité dans l'Alliance, ou l'une se paie-t-elle toujours au prix de l'autre ?",
+   "mots_cles": [
+    "doctrine d'emploi armée de l'Air",
+    "doctrine air OTAN",
+    "NATO air and space power",
+    "interopérabilité OTAN",
+    "commandement de composante air",
+    "air and space doctrine"
+   ],
+   "echos": [
+    "puissance_aerienne",
+    "europe_defense",
+    "commandement",
+    "systeme_ennemi"
+   ],
+   "notions": [
+    {
+     "nom": "Doctrine",
+     "definition": "Corps de principes qui guide l'emploi des forces ; elle éclaire le jugement du chef sans le remplacer."
+    },
+    {
+     "nom": "Interopérabilité",
+     "definition": "Capacité de forces de nations différentes à opérer ensemble : procédures, langue de travail, systèmes d'information et de communication compatibles."
+    },
+    {
+     "nom": "Contrôle centralisé, exécution décentralisée",
+     "definition": "Principe classique de l'emploi aérien : une autorité unique répartit et coordonne les moyens rares, les équipages gardent l'initiative dans l'exécution."
+    }
+   ],
+   "questions": [
+    "Qu'est-ce qu'une nation peut garder en propre quand elle opère dans une coalition ?",
+    "Une doctrine commune écrite à vingt-huit ou trente-deux est-elle encore une doctrine ?"
+   ]
+  },
+  {
+   "id": "aero_haute_intensite",
+   "titre": "Entrée en premier : SEAD, DEAD et espace aérien contesté",
+   "famille": "aerospatial",
+   "problematique": "Peut-on encore ouvrir par la force un espace aérien défendu par des systèmes sol-air intégrés, ou faut-il apprendre à agir sans en avoir la maîtrise ?",
+   "mots_cles": [
+    "entrée en premier",
+    "SEAD DEAD",
+    "suppression of enemy air defenses",
+    "espace aérien contesté",
+    "contested airspace",
+    "haute intensité aérienne"
+   ],
+   "echos": [
+    "puissance_aerienne",
+    "systeme_ennemi",
+    "ukraine",
+    "aero_iamd"
+   ],
+   "notions": [
+    {
+     "nom": "SEAD",
+     "definition": "Suppression des défenses aériennes ennemies : neutraliser, souvent de façon temporaire, les radars et les missiles sol-air pour laisser passer les appareils."
+    },
+    {
+     "nom": "DEAD",
+     "definition": "Destruction des défenses aériennes ennemies : détruire durablement les systèmes eux-mêmes, par opposition à la seule neutralisation."
+    },
+    {
+     "nom": "Entrée en premier",
+     "definition": "Première phase d'une opération contre un adversaire qui défend l'accès à son territoire : ouvrir un passage pour les forces qui suivront."
+    }
+   ],
+   "questions": [
+    "Faut-il détruire les défenses adverses, ou seulement les contraindre à se taire le temps d'une mission ?",
+    "Que vaut une supériorité aérienne locale et temporaire si elle ne dure que quelques heures ?"
+   ]
+  },
+  {
+   "id": "aero_iamd",
+   "titre": "Défense aérienne et antimissile intégrée",
+   "famille": "aerospatial",
+   "problematique": "Une défense aérienne et antimissile intégrée peut-elle tenir face à la saturation par missiles, drones et armes hypersoniques, quand chaque interception coûte plus cher que la menace ?",
+   "mots_cles": [
+    "IAMD",
+    "défense aérienne et antimissile intégrée",
+    "integrated air and missile defense",
+    "défense antimissile balistique",
+    "bouclier antimissile",
+    "European Sky Shield"
+   ],
+   "echos": [
+    "puissance_aerienne",
+    "robotisation",
+    "dissuasion",
+    "defense_economie"
+   ],
+   "notions": [
+    {
+     "nom": "Défense intégrée",
+     "definition": "Mise en réseau de capteurs et d'intercepteurs de natures différentes sous une même conduite, pour que chaque menace soit traitée par le moyen le plus adapté."
+    },
+    {
+     "nom": "Saturation",
+     "definition": "Tir d'un nombre de menaces supérieur à la capacité de réponse de la défense, pour qu'une partie passe."
+    },
+    {
+     "nom": "Échange de coûts",
+     "definition": "Rapport entre le prix de l'attaque et celui de sa parade ; un rapport défavorable à la défense l'use sur la durée."
+    }
+   ],
+   "questions": [
+    "Faut-il tout intercepter, ou choisir ce qu'on accepte de laisser passer ?",
+    "Une défense antimissile renforce-t-elle la dissuasion ou la fragilise-t-elle ?"
+   ]
+  },
+  {
+   "id": "aero_c2_m2mc",
+   "titre": "Commandement et opérations multi-milieux multi-champs",
+   "famille": "aerospatial",
+   "problematique": "Coordonner l'air, l'espace, le cyber et le spectre électromagnétique à la vitesse de la machine : le commandement doit-il se centraliser davantage ou déléguer plus loin ?",
+   "mots_cles": [
+    "multi-domain operations",
+    "multi-milieux multi-champs",
+    "commandement et contrôle opérations aériennes",
+    "JADC2",
+    "kill web",
+    "C2 multi-domaines"
+   ],
+   "echos": [
+    "commandement",
+    "friction",
+    "cyber",
+    "espace",
+    "aero_doctrine"
+   ],
+   "notions": [
+    {
+     "nom": "Multi-milieux multi-champs",
+     "definition": "Concept français de coordination des effets dans les milieux physiques (terre, mer, air, espace) et dans les champs immatériels (cyber, électromagnétique, informationnel)."
+    },
+    {
+     "nom": "Chaîne et toile de frappe",
+     "definition": "Une chaîne relie une cible à un tireur par étapes fixes ; une toile met en réseau de nombreux capteurs et effecteurs capables de se recombiner."
+    },
+    {
+     "nom": "Synchronisation",
+     "definition": "Faire converger des effets de natures différentes dans le même temps et sur le même objectif, ce qui exige un cadre de commandement commun."
+    }
+   ],
+   "questions": [
+    "Quelle décision doit rester humaine quand la boucle de décision se compte en secondes ?",
+    "Plus on relie les milieux, plus on crée de points uniques de défaillance : où est le bon équilibre ?"
+   ]
+  },
+  {
+   "id": "aero_espace_operations",
+   "titre": "Espace militaire et opérations spatiales",
+   "famille": "aerospatial",
+   "problematique": "Que reste-t-il de la liberté d'action des armées quand leurs yeux, leurs oreilles et leurs liaisons passent par des satellites que l'adversaire peut brouiller, aveugler ou détruire ?",
+   "mots_cles": [
+    "opérations spatiales",
+    "space domain awareness",
+    "maîtrise de l'espace",
+    "résilience des constellations",
+    "space control",
+    "Commandement de l'espace"
+   ],
+   "echos": [
+    "espace",
+    "dual_use",
+    "cyber",
+    "aero_c2_m2mc"
+   ],
+   "notions": [
+    {
+     "nom": "Connaissance de la situation spatiale",
+     "definition": "Suivi des objets en orbite et de leurs manœuvres, préalable à toute protection ou riposte dans l'espace."
+    },
+    {
+     "nom": "Constellation résiliente",
+     "definition": "Réseau de nombreux satellites relativement peu coûteux : perdre l'un d'eux dégrade peu le service, ce qui réduit l'intérêt de l'attaquer."
+    },
+    {
+     "nom": "Appui spatial aux opérations",
+     "definition": "Observation, écoute, communications, navigation et alerte avancée fournies depuis l'orbite aux forces engagées."
+    }
+   ],
+   "questions": [
+    "De quel service spatial une armée peut-elle se passer le plus facilement, et lequel jamais ?",
+    "Faut-il protéger ses satellites, les multiplier, ou savoir s'en passer ?"
+   ]
+  },
+  {
+   "id": "aero_drones_masse",
+   "titre": "Drones, masse et attrition dans le combat aérien",
+   "famille": "aerospatial",
+   "problematique": "Dans le combat aérien, faut-il miser sur quelques plateformes d'élite très coûteuses ou sur une masse de systèmes consommables, quitte à accepter l'attrition ?",
+   "mots_cles": [
+    "drone de combat",
+    "collaborative combat aircraft",
+    "loyal wingman",
+    "guerre d'attrition aérienne",
+    "masse et attrition",
+    "air combat attrition"
+   ],
+   "echos": [
+    "robotisation",
+    "puissance_aerienne",
+    "defense_economie",
+    "ukraine"
+   ],
+   "notions": [
+    {
+     "nom": "Attrition",
+     "definition": "Usure de l'adversaire par des pertes cumulées plutôt que par une décision rapide ; elle favorise celui qui produit et remplace le plus vite."
+    },
+    {
+     "nom": "Aile loyale",
+     "definition": "Drone de combat qui accompagne un appareil piloté, auquel il est subordonné, pour porter des capteurs ou des armes en prenant une partie du risque."
+    },
+    {
+     "nom": "Masse consommable",
+     "definition": "Systèmes assez bon marché pour être perdus sans que la mission s'arrête, par opposition aux plateformes rares dont la perte est lourde."
+    }
+   ],
+   "questions": [
+    "Combien de pilotes ou d'avions une armée accepte-t-elle de perdre avant de changer de méthode ?",
+    "Une masse de drones remplace-t-elle un avion de combat, ou seulement une partie de ses missions ?"
+   ]
+  },
+  {
+   "id": "aero_cycle_activite",
+   "titre": "Activité, préparation opérationnelle, MCO et ressources humaines",
+   "famille": "aerospatial",
+   "problematique": "Une armée de l'air peut-elle tenir ses contrats opérationnels d'aujourd'hui tout en régénérant équipages et appareils pour demain, quand heures de vol, disponibilité technique et fidélisation se contrarient ?",
+   "mots_cles": [
+    "préparation opérationnelle",
+    "maintien en condition opérationnelle aéronautique",
+    "disponibilité des aéronefs",
+    "heures de vol",
+    "aircraft readiness",
+    "pilot retention"
+   ],
+   "echos": [
+    "defense_economie",
+    "mesure_cible",
+    "emergence_complexite",
+    "commandement"
+   ],
+   "notions": [
+    {
+     "nom": "Contrat opérationnel",
+     "definition": "Niveau de capacités que les armées doivent pouvoir engager, défini au niveau politique ; il sert de référence à leur préparation."
+    },
+    {
+     "nom": "Maintien en condition opérationnelle",
+     "definition": "Ensemble des actions qui gardent les matériels disponibles et utilisables : entretien, rechanges, réparation, modernisation."
+    },
+    {
+     "nom": "Disponibilité technique",
+     "definition": "Part d'une flotte réellement apte à voler à un instant donné, qui dépend des pièces, des techniciens et des heures d'entretien."
+    }
+   ],
+   "questions": [
+    "Qu'est-ce qui limite le plus l'activité aérienne : les appareils, les équipages ou les techniciens ?",
+    "Mesurer une armée à ses heures de vol, c'est mesurer sa préparation ou seulement son activité ?"
    ]
   }
  ]
