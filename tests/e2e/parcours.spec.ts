@@ -55,7 +55,7 @@ async function basculer(page: Page, etat: boolean) {
 /** Zone tactile d'au moins 44 × 44 px (recommandation Apple) pour chaque élément interactif visible du réglage. */
 async function verifierCiblesTactiles(page: Page) {
   const petits = await page.evaluate(() => {
-    const sel = '#vue button:not([disabled]), #vue label.rub, #vue label.interrupteur, #vue summary, #vue input[type=range], nav.onglets a';
+    const sel = '#vue button:not([disabled]), #vue select, #vue label.interrupteur, #vue summary, #vue input[type=range], nav.onglets a';
     return [...document.querySelectorAll<HTMLElement>(sel)].filter((e) => e.offsetParent !== null)
       .map((e) => { const r = e.getBoundingClientRect(); return { t: (e.textContent ?? e.getAttribute('aria-label') ?? '').trim().slice(0, 30), w: Math.round(r.width), h: Math.round(r.height) }; })
       .filter((x) => x.w < 44 || x.h < 40);
@@ -83,8 +83,10 @@ test('réglage durée et rubriques, course complète contre un faux Spotify (don
   // ---- Écran de réglage : durée
   await expect(page.locator('.numero').first()).toHaveText('001');
   await expect(page.locator('#duree-val')).toHaveText('60 min');
-  await expect(page.locator('.rub').first()).toBeHidden(); // familles repliées : liste compacte sur iPhone
-  await expect(page.locator('details.famille')).toHaveCount(cfg.familles!.length);
+  await expect(page.locator('#famille')).toBeVisible(); // 1.3 : liste déroulante des grandes rubriques
+  await expect(page.locator('#famille option')).toHaveCount(cfg.familles!.length + 1);
+  await expect(page.locator('.rub, details.famille')).toHaveCount(0); // plus de cases à cocher par sous-rubrique
+  await expect(page.locator('#famille')).toHaveValue('');
   await page.screenshot({ path: `${CAPTURES}/375-reglage-duree.png` }); // première vue d'écran
   await page.getByRole('button', { name: 'Retirer 5 minutes' }).click();
   await expect(page.locator('#duree-val')).toHaveText('55 min');
@@ -99,56 +101,35 @@ test('réglage durée et rubriques, course complète contre un faux Spotify (don
   await expect(page.getByRole('button', { name: 'Retirer 5 minutes' })).toBeDisabled();
   await page.getByRole('button', { name: '45 min', exact: true }).click();
 
-  // ---- Rubriques : sélection multiple, familles, tout cocher/décocher
-  await page.locator('details.famille[data-fam="strategie"] > summary').click();
-  await page.locator('details.famille[data-fam="technologies"] > summary').click();
-  await expect(page.locator('details.famille[data-fam="strategie"] .rub').first()).toBeVisible();
-  await page.getByLabel(/La dissuasion nucléaire/).check();
-  await page.getByLabel(/Doctrine militaire russe/).check();
-  await page.getByLabel(/Le quantique/).check();
-  await expect(page.locator('#rub-resume')).toContainText('3 rubriques cochées');
-  await expect(page.locator('#fam-n-strategie')).toHaveText(/^2\//);
+  // ---- 1.3 : grande rubrique choisie dans une liste déroulante (familles seulement)
+  const titres = (f: string) => cfg.themes.filter((t) => t.famille === f).map((t) => t.titre);
+  await page.locator('#famille').selectOption('strategie');
+  await expect(page.locator('#rub-resume')).toContainText(`« Stratégie et défense » : la course traitera une de ses ${titres('strategie').length} sous-rubriques`);
   await expect(page.locator('#apercu-theme')).toContainText('Rubrique prévue');
   await expect(page.getByRole('button', { name: 'Préparer la course de 45 min' })).toBeVisible();
   await page.evaluate(() => document.querySelector('#vue')!.setAttribute('data-marque', 'oui'));
   await page.evaluate(() => document.querySelector('#duree')!.setAttribute('data-marque', 'oui'));
-  await page.getByLabel(/Robotisation du champ de bataille/).check(); // mise à jour ciblée : l'écran n'est pas reconstruit
+  await page.locator('#famille').selectOption('aerospatial'); // mise à jour ciblée : l'écran n'est pas reconstruit
   expect(await page.evaluate(() => document.querySelector('#duree')!.getAttribute('data-marque'))).toBe('oui');
-  await page.locator('details.famille[data-fam="strategie"] [data-act="fam-aucune"]').click();
-  await expect(page.locator('#fam-n-strategie')).toHaveText(/^0\//);
-  await expect(page.locator('#rub-resume')).toContainText('1 rubrique cochée');
-  await page.getByLabel(/La dissuasion nucléaire/).check();
-  await page.getByLabel(/Doctrine militaire russe/).check();
+  await expect(page.locator('#rub-resume')).toContainText('« Puissance aérospatiale » : la course traitera une de ses 7 sous-rubriques');
   await basculer(page, true);
-  await expect(page.locator('#rub-resume')).toContainText('Tirage au sort pondéré parmi 3 rubriques');
+  await expect(page.locator('#rub-resume')).toContainText('Tirage au sort pondéré parmi les 7 sous-rubriques de « Puissance aérospatiale »');
   await expect(page.locator('#apercu-theme')).toContainText('tirée au moment de préparer');
+  await basculer(page, false);
+  await page.locator('#famille').selectOption('strategie');
   await verifierCiblesTactiles(page);
-  await page.screenshot({ path: `${CAPTURES}/375-reglage-rubriques.png`, fullPage: true });
-
-  // ---- 1.2 : famille « Puissance aérospatiale » (7 rubriques), visible sur iPhone 375 px
-  const fa = page.locator('details.famille[data-fam="aerospatial"]');
-  await expect(fa.locator('> summary')).toContainText('Puissance aérospatiale');
-  await fa.locator('> summary').click();
-  await expect(fa.locator('.rub')).toHaveCount(7);
-  await expect(page.getByLabel(/Entrée en premier/)).toBeVisible();
-  await expect(page.getByLabel(/Défense aérienne et antimissile intégrée/)).toBeVisible();
-  await expect(page.getByLabel(/Commandement et opérations multi-milieux multi-champs/)).toBeVisible();
-  await fa.evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 8));
-  await verifierCiblesTactiles(page);
-  await page.waitForTimeout(300); // fin de l'animation du chevron
-  await page.screenshot({ path: `${CAPTURES}/375-puissance-aerospatiale.png` });
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true); // pas de débordement horizontal
-  await fa.locator('> summary').click();
-  await expect(fa.locator('.rub').first()).toBeHidden();
+  await page.locator('#famille').scrollIntoViewIfNeeded();
+  await page.screenshot({ path: `${CAPTURES}/375-reglage-grande-rubrique.png` });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
   // Persistance des réglages entre deux lancements
   await page.reload();
   await expect(page.locator('#duree-val')).toHaveText('45 min');
-  await expect(page.locator('#rub-resume')).toContainText('Tirage au sort pondéré parmi 3 rubriques');
-  await expect(page.locator('details.famille[data-fam="strategie"]')).toHaveAttribute('open', '');
+  await expect(page.locator('#famille')).toHaveValue('strategie');
+  await expect(page.locator('#rub-resume')).toContainText('« Stratégie et défense »');
   await basculer(page, false);
 
-  // ---- Course 1 : 45 min, rubrique parmi les 3 cochées
+  // ---- Course 1 : 45 min, sous-rubrique de la famille « Stratégie et défense »
   await page.getByRole('button', { name: 'Préparer la course de 45 min' }).click();
   await expect(page.getByRole('button', { name: 'Créer la playlist' })).toBeVisible();
   await expect(page.locator('.frise .seg').first()).toBeVisible();
@@ -156,7 +137,7 @@ test('réglage durée et rubriques, course complète contre un faux Spotify (don
   const min = minutesDe(total!); expect(min).toBeGreaterThanOrEqual(43); expect(min).toBeLessThanOrEqual(47);
   await expect(page.locator('.total')).toContainText('durée choisie 45 min, fenêtre 43–47 min');
   const titre1 = (await page.locator('main h1').textContent())!;
-  expect(['La dissuasion nucléaire', 'Doctrine militaire russe', 'Le quantique']).toContain(titre1);
+  expect(titres('strategie')).toContain(titre1);
   await page.screenshot({ path: `${CAPTURES}/375-course-apercu.png`, fullPage: true });
   await page.getByRole('button', { name: 'Créer la playlist' }).click();
   await expect(page.locator('main .ok')).toBeVisible();
@@ -167,7 +148,7 @@ test('réglage durée et rubriques, course complète contre un faux Spotify (don
   await page.getByRole('button', { name: 'Nouvelle course' }).click();
   await expect(page.getByRole('heading', { name: 'Nouvelle course' })).toBeVisible();
   await expect(page.locator('.derniere')).toContainText('Dernière course : 001');
-  await page.getByRole('button', { name: 'Tout décocher' }).first().click();
+  await page.locator('#famille').selectOption('');
   await page.getByRole('button', { name: '1 h', exact: true }).click();
   await basculer(page, true);
   await expect(page.locator('#rub-resume')).toContainText(`parmi les ${cfg.themes.length} rubriques`);
@@ -200,7 +181,6 @@ test('réglage durée et rubriques, course complète contre un faux Spotify (don
   await page.screenshot({ path: `${CAPTURES}/1280-course-creee.png`, fullPage: true });
   await page.getByRole('button', { name: 'Nouvelle course' }).click();
   await expect(page.getByRole('heading', { name: 'Nouvelle course' })).toBeVisible();
-  await page.locator('details.famille[data-fam="strategie"] > summary').click();
   await page.screenshot({ path: `${CAPTURES}/1280-reglage.png`, fullPage: true });
   await page.getByRole('button', { name: /Préparer la course/ }).click();
   await expect(page.getByRole('button', { name: 'Créer la playlist' })).toBeVisible();
@@ -215,8 +195,7 @@ test('réglage durée et rubriques, course complète contre un faux Spotify (don
   await page.getByRole('button', { name: 'Modifier les réglages' }).click();
   await expect(page.getByRole('heading', { name: 'Nouvelle course' })).toBeVisible();
   await page.screenshot({ path: `${CAPTURES}/375-reglage-sombre.png` });
-  await page.locator('details.famille[data-fam="strategie"] > summary').click();
-  await page.getByLabel(/La dissuasion nucléaire/).check();
+  await page.locator('#famille').selectOption('aerospatial');
   await page.screenshot({ path: `${CAPTURES}/375-reglage-rubriques-sombre.png`, fullPage: true });
   await verifierCiblesTactiles(page);
 

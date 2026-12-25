@@ -8,6 +8,7 @@ import { melanger } from './hasard';
 import { type Course, type ElementHisto, type Historique, dejaJoues, derniere } from './historique';
 import { type Client, type ElementPlaylist, decoderElement, jouable } from './spotify';
 import { type OptionsTheme, choisirTheme } from './theme';
+import { emissionsRecentes } from './pertinence';
 
 export interface Preparation extends Donnees { journal: string[]; cible_min: number; tolerance_min: number }
 export interface OptionsCourse extends OptionsTheme { duree_min?: number }
@@ -25,10 +26,11 @@ export async function preparer(cfg: Config, h: Historique, api: Client, cache: C
   const k = new Catalogue(api, cache, cfg, now, j);
   const emissions = await k.resoudreEmissions();
   const { episodes: dejaEp, morceaux: dejaM } = dejaJoues(h, 3);
+  const recentes = emissionsRecentes(h.courses, 8); // émissions entendues récemment : pénalisées pour varier d'une course à l'autre
   const episodes: Record<string, Candidat[]> = {};
   const blocs: BlocParle[] = [];
   for (const b of pc.blocs) {
-    episodes[b.id] = await k.episodesCandidats(b, choix.theme, emissions, dejaEp);
+    episodes[b.id] = await k.episodesCandidats(b, choix.theme, emissions, dejaEp, recentes);
     blocs.push({ id: b.id, libelle: b.libelle, min_ms: b.duree_min_min * 60000, max_ms: b.duree_max_min * 60000 });
   }
   let echo: Candidat | null = null;

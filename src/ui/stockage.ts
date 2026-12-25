@@ -7,7 +7,7 @@ import { type Historique, historiqueVide } from '../logic/historique';
 import { SCHEMA, type RapportMigration, migrerHistorique } from '../logic/migration';
 
 /** Réglages de la prochaine course, gardés sur l'appareil entre deux lancements. */
-export interface Reglages { duree: number; selection: string[]; aleatoire: boolean }
+export interface Reglages { duree: number; selection: string[]; aleatoire: boolean; famille?: string } // famille (1.3) : grande rubrique choisie dans la liste déroulante ; '' ou absent : toutes
 export const reglagesDefaut = (): Reglages => ({ duree: 60, selection: [], aleatoire: false });
 
 const lire = <T>(k: string, def: T): T => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) as T : def; } catch { return def; } };

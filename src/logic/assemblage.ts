@@ -1,4 +1,7 @@
 import { mulberry32 } from './hasard';
+import { normaliser } from './texte';
+
+const compte = (m: Map<string, number>, nom: string) => m.get(normaliser(nom)) ?? 0;
 
 // Assemblage d'une course de durée choisie (20 à 120 min, tolérance ± 5 %), portage de internal/plan/assemblage.go.
 
@@ -13,6 +16,8 @@ export interface Candidat {
   score: number;
   note?: string;
   theme?: boolean; // morceau du thème (et non du fonds général)
+  editeur?: string; // éditeur de l'émission (plafond par éditeur)
+  pertinent?: boolean; // au moins un mot-clé du thème dans le titre ou la description
 }
 
 export type IdBloc = 'echauffement' | 'intermede' | 'retour_au_calme' | string;
@@ -28,6 +33,8 @@ export interface Entrees {
   morceau_max_ms: number; // 0 : sans limite
   intermede_estime_ms?: number; // durée estimée d'un intermède (4 min par défaut)
   max_morceaux_retour?: number; // morceaux au plus dans le retour au calme (8 par défaut)
+  plafond_emission?: number; // épisodes d'une même émission par playlist (1 par défaut ; 0 : sans plafond)
+  plafond_editeur?: number; // épisodes d'un même éditeur par playlist (1 par défaut ; 0 : sans plafond)
 }
 
 export interface Plan { elements: Element[]; total_ms: number; blocs_vides: string[] }
@@ -64,6 +71,7 @@ function assemblerVariante(e: Entrees, variante: number): Plan {
   const parmi = <T,>(l: T[], n: number): T | undefined => (r && l.length > 1 ? l[Math.floor(r() * Math.min(l.length, n))] : l[0]);
   const p: Plan = { elements: [], total_ms: 0, blocs_vides: [] };
   const utilises = new Set<string>(e.exclus);
+  const parEmission = new Map<string, number>(), parEditeur = new Map<string, number>();
   const ajouter = (c: Candidat, bloc: string, libelle: string) => {
     p.elements.push({ ...c, bloc, libelle, debut_ms: p.total_ms });
     p.total_ms += c.duree_ms;
@@ -87,9 +95,19 @@ function assemblerVariante(e: Entrees, variante: number): Plan {
     const restants = e.blocs.length - i - 1;
     const reserve = restants * (e.intermede_estime_ms ?? INTERMEDE_ESTIME_MS) + e.retour_calme_min_ms;
     const budget = Math.min(max - p.total_ms - reserve, e.parole_max_ms - parole);
-    const c = parmi((e.episodes[b.id] ?? []).filter((c) => !utilises.has(c.uri) && c.duree_ms >= b.min_ms && c.duree_ms <= b.max_ms && c.duree_ms <= budget), 5);
+    const possibles = (e.episodes[b.id] ?? []).filter((c) => !utilises.has(c.uri) && c.duree_ms >= b.min_ms && c.duree_ms <= b.max_ms && c.duree_ms <= budget);
+    // Plafonds par émission et par éditeur dans la playlist ; levés seulement si aucun autre épisode ne convient.
+    const pEm = e.plafond_emission ?? 1, pEd = e.plafond_editeur ?? 1;
+    const divers = possibles.filter((c) => (pEm <= 0 || compte(parEmission, c.auteur) < pEm) && (pEd <= 0 || compte(parEditeur, c.editeur || c.auteur) < pEd));
+    // Ordre de préférence : pertinent et diversifié ; puis pertinent même d'une émission déjà présente (plafond levé
+    // seulement si rien d'autre de pertinent) ; puis diversifié ; puis le reste.
+    const pert = (l: Candidat[]) => l.filter((c) => c.pertinent !== false);
+    const niveaux = [pert(divers), pert(possibles), divers, possibles];
+    const c = parmi(niveaux.find((l) => l.length) ?? [], 5);
     if (!c) { p.blocs_vides.push(b.id); return; }
     ajouter(c, b.id, b.libelle);
+    if (c.auteur) parEmission.set(normaliser(c.auteur), compte(parEmission, c.auteur) + 1);
+    parEditeur.set(normaliser(c.editeur || c.auteur), compte(parEditeur, c.editeur || c.auteur) + 1);
     parole += c.duree_ms;
     if (restants > 0) {
       const m = parmi(musique().filter((m) => p.total_ms + m.duree_ms + e.retour_calme_min_ms <= max), 4);

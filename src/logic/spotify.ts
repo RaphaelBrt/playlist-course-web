@@ -12,7 +12,7 @@ export interface Morceau {
   is_local?: boolean; is_playable?: boolean; restrictions?: Restrictions | null;
   artists: Artiste[]; external_urls: { spotify: string }; linked_from?: { uri: string } | null;
 }
-export interface Emission { id: string; name: string; uri: string; languages?: string[]; external_urls?: { spotify: string } }
+export interface Emission { id: string; name: string; uri: string; languages?: string[]; publisher?: string; external_urls?: { spotify: string } }
 export interface Episode {
   id: string; name: string; uri: string; type: string; description: string; duration_ms: number;
   is_externally_hosted?: boolean; is_playable?: boolean; languages?: string[];

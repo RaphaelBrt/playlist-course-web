@@ -3,10 +3,12 @@
 import type { Candidat } from './assemblage';
 import type { Bloc, Config, Morceau, Theme } from './config';
 import { contient, normaliser } from './texte';
-import { type Client, type Episode, type Morceau as MorceauAPI, ErreurAPI, episodeJouable, morceauJouable } from './spotify';
+import { type Client, type Emission as EmissionAPI, type Episode, type Morceau as MorceauAPI, ErreurAPI, episodeJouable, morceauJouable } from './spotify';
+import { bonusConfiance, editeurDeduit } from './sources';
+import { SEUIL_PERTINENCE, diversifier, penaliteRecence, requetesPrecises, scorePertinence, termesTheme } from './pertinence';
 
 export interface Cache {
-  emissions: Record<string, { id: string; nom: string; absente: boolean; lu: number }>;
+  emissions: Record<string, { id: string; nom: string; absente: boolean; lu: number; editeur?: string }>;
   morceaux: Record<string, { candidat?: Candidat; absent: boolean; lu: number }>;
 }
 export const cacheVide = (): Cache => ({ emissions: {}, morceaux: {} });
@@ -14,7 +16,7 @@ const JOUR = 86_400_000;
 const DUREE_CACHE_EMISSION = 30 * JOUR;
 const DUREE_CACHE_MORCEAU = 7 * JOUR;
 
-export interface EmissionResolue { nom: string; bloc: string; langue: string; id: string; nomAPI: string; trouvee: boolean }
+export interface EmissionResolue { nom: string; bloc: string; langue: string; id: string; nomAPI: string; trouvee: boolean; editeur?: string }
 
 /** Âge d'un épisode en jours ; -1 si la date n'est pas au jour près. */
 export function ageJours(date: string, precision: string, now: Date): number {
@@ -92,31 +94,48 @@ export class Catalogue {
       }
       const res = await this.api.rechercher(e.nom, ['show'], 10);
       const s = (res.shows?.items ?? []).find((s) => s && normaliser(s.name) === cle);
-      if (s) Object.assign(r, { id: s.id, nomAPI: s.name, trouvee: true });
-      this.cache.emissions[cle] = { id: r.id, nom: r.nomAPI, absente: !r.trouvee, lu: this.now.getTime() };
+      if (s) Object.assign(r, { id: s.id, nomAPI: s.name, trouvee: true, editeur: s.publisher ?? '' });
+      this.cache.emissions[cle] = { id: r.id, nom: r.nomAPI, absente: !r.trouvee, lu: this.now.getTime(), editeur: r.editeur };
       if (!r.trouvee) this.journal(`Émission introuvable sur Spotify (marché ${this.cfg.marche}) : ${e.nom}`);
       out.push(r);
     }
     return out;
   }
 
-  /** Épisodes des émissions de confiance, puis recherche par mots-clés du thème. */
-  async episodesCandidats(bloc: Bloc, theme: Theme, emissions: EmissionResolue[], deja: Set<string>): Promise<Candidat[]> {
+  /**
+   * Épisodes candidats d'un bloc (version 1.3) :
+   *  1. émissions du profil rattachées au bloc ;
+   *  2. recherche ouverte : requêtes précises (expressions exactes, paires de mots-clés) sur les épisodes,
+   *     puis sur les émissions, dont on lit les derniers épisodes (le nom de l'émission et l'éditeur sont alors connus) ;
+   *  3. score = pertinence (mots-clés du thème dans le titre, la description et le nom de l'émission)
+   *     + bonus de source de confiance + fraîcheur (actualité) − pénalité d'émission entendue récemment ;
+   *  4. seuil minimal de pertinence, levé seulement si trop peu d'épisodes le franchissent ;
+   *  5. diversification : les épisodes en surnombre d'une même émission ou d'un même éditeur passent en fin de liste.
+   */
+  async episodesCandidats(bloc: Bloc, theme: Theme, emissions: EmissionResolue[], deja: Set<string>, recentes: Map<string, number> = new Map()): Promise<Candidat[]> {
     const mots = theme.mots_cles[bloc.id] ?? [];
+    const termes = termesTheme(theme);
     const vus = new Set<string>();
     const principaux: Candidat[] = [], repli: Candidat[] = [];
-    const ajouter = (e: Episode | null, auteur: string, confiance: boolean) => {
+    const ajouter = (e: Episode | null, auteur: string, editeur: string) => {
       if (!filtrerEpisode(e, this.cfg.langues, deja)[0] || !e || vus.has(e.uri)) return;
+      if (auteur && this.cfg.emissions_exclues.some((x) => normaliser(x) === normaliser(auteur))) return;
       vus.add(e.uri);
       const age = ageJours(e.release_date, e.release_date_precision, this.now);
-      const c: Candidat = { type: 'episode', uri: e.uri, id: e.id, nom: e.name, auteur, duree_ms: e.duration_ms,
-        url: e.external_urls?.spotify ?? '', date_sortie: e.release_date, age_jours: age, score: pertinence(e, mots) * 10 };
-      if (confiance) c.score += 20;
-      else c.note = 'hors liste d’émissions (recherche par mot-clé)';
+      const nomEmission = auteur || e.show?.name || '';
+      const ed = editeurDeduit(nomEmission, editeur || e.show?.publisher || '');
+      const { score: pert } = scorePertinence({ titre: e.name, description: e.description ?? '', emission: nomEmission }, termes);
+      const c: Candidat = { type: 'episode', uri: e.uri, id: e.id, nom: e.name, auteur: nomEmission, duree_ms: e.duration_ms,
+        url: e.external_urls?.spotify ?? '', date_sortie: e.release_date, age_jours: age, score: pert * 4, editeur: ed,
+        pertinent: termes.mots_cles.some((m) => contient(e.name, m) || contient(e.description ?? '', m)) };
+      (c as Candidat & { _pert: number })._pert = pert;
+      c.score += bonusConfiance(nomEmission, ed, theme.famille) * 2;
+      c.score -= penaliteRecence(nomEmission, recentes);
+      if (!nomEmission) (c as Candidat & { _inconnu: boolean })._inconnu = true;
       if (bloc.fraicheur_jours > 0) {
-        if (age >= 0 && age <= bloc.fraicheur_jours) { c.score += bloc.fraicheur_jours - age; principaux.push(c); }
+        if (age >= 0 && age <= bloc.fraicheur_jours) { c.score += (bloc.fraicheur_jours - age) / 6; principaux.push(c); }
         else if (age >= 0 && age <= bloc.fraicheur_repli_jours) {
-          c.note = [c.note, `plus de ${bloc.fraicheur_jours} jours`].filter(Boolean).join(' ; ');
+          c.note = `plus de ${bloc.fraicheur_jours} jours`;
           repli.push(c);
         }
         return;
@@ -124,23 +143,66 @@ export class Catalogue {
       principaux.push(c);
     };
     const limite = bloc.fraicheur_jours > 0 ? 20 : 50;
+    const dejaLues = new Set<string>();
     for (const em of emissions) {
       if (!em.trouvee || em.bloc !== bloc.id) continue;
+      dejaLues.add(em.id);
       let eps: (Episode | null)[];
       try { eps = await this.api.episodesEmission(em.id, limite); }
       catch (err) {
         if (err instanceof ErreurAPI && err.status === 404) { this.journal(`Émission indisponible : ${em.nom}`); continue; }
         throw err;
       }
-      for (const e of eps) ajouter(e, em.nomAPI, true);
+      for (const e of eps) ajouter(e, em.nomAPI, em.editeur ?? '');
     }
     if (this.cfg.recherche_ouverte) {
-      for (const m of mots) {
-        const res = await this.api.rechercher(m, ['episode'], 10);
-        for (const e of res.episodes?.items ?? []) ajouter(e, '', false);
+      const tous = [...new Set(Object.values(theme.mots_cles).flat())];
+      const requetes = requetesPrecises(mots, tous, 4);
+      const inconnus: Episode[] = [];
+      for (const q of requetes) {
+        const res = await this.api.rechercher(q, ['episode'], 10);
+        for (const e of res.episodes?.items ?? []) {
+          if (!e || vus.has(e.uri) || inconnus.some((x) => x.uri === e.uri)) continue;
+          if (e.show?.name) ajouter(e, e.show.name, e.show.publisher ?? '');
+          else inconnus.push(e);
+        }
+      }
+      // La recherche d'épisodes ne donne pas l'émission : relecture de GET /episodes/{id} pour les plus prometteurs.
+      const prometteurs = inconnus
+        .map((e) => ({ e, s: scorePertinence({ titre: e.name, description: e.description ?? '', emission: '' }, termes).score }))
+        .sort((a, b) => b.s - a.s).slice(0, 12);
+      for (const { e } of prometteurs) {
+        try { const full = await this.api.episode(e.id); ajouter(full, full.show?.name ?? '', full.show?.publisher ?? ''); }
+        catch (err) { if (!(err instanceof ErreurAPI && (err.status === 404 || err.status === 400))) throw err; }
+      }
+      // Recherche d'émissions : spécialistes du thème, hors liste du profil.
+      const trouvees: EmissionAPI[] = [];
+      for (const m of [...new Set([...mots, ...tous])].slice(0, 3)) {
+        const res = await this.api.rechercher(m, ['show'], 10);
+        for (const sh of res.shows?.items ?? []) if (sh && !dejaLues.has(sh.id) && !trouvees.some((x) => x.id === sh.id)) trouvees.push(sh);
+      }
+      const classees = trouvees
+        .filter((sh) => langueOK(sh.languages, this.cfg.langues) || !(sh.languages ?? []).length)
+        .map((sh) => ({ sh, s: scorePertinence({ titre: '', description: '', emission: sh.name }, termes).score + bonusConfiance(sh.name, sh.publisher ?? '', theme.famille) }))
+        .sort((a, b) => b.s - a.s).slice(0, 5);
+      for (const { sh } of classees) {
+        dejaLues.add(sh.id);
+        let eps: (Episode | null)[];
+        try { eps = await this.api.episodesEmission(sh.id, bloc.fraicheur_jours > 0 ? 20 : 30); }
+        catch (err) { if (err instanceof ErreurAPI && (err.status === 404 || err.status === 400)) continue; throw err; }
+        for (const e of eps) ajouter(e, sh.name, sh.publisher ?? '');
       }
     }
-    return [...trier(principaux), ...trier(repli)];
+    // Seuil de pertinence : les épisodes sous le seuil passent après tous les autres (repli seulement), ils ne sont pas supprimés,
+    // afin qu'un bloc garde des solutions de rechange d'autres émissions.
+    const sousSeuil = (c: Candidat) => (((c as Candidat & { _pert?: number })._pert ?? 0) < SEUIL_PERTINENCE ? 1 : 0);
+    const finir = (l: Candidat[]) => {
+      const tri = trier(l);
+      const bons = diversifier(tri.filter((c) => !sousSeuil(c)), 1, 2);
+      const faibles = diversifier(tri.filter((c) => sousSeuil(c)), 1, 2);
+      return [...bons, ...faibles];
+    };
+    return [...finir(principaux), ...finir(repli)];
   }
 
   async resoudreMorceau(m: Morceau): Promise<Candidat | null> {
@@ -191,6 +253,7 @@ export class Catalogue {
     if (e.show) {
       if (this.cfg.emissions_exclues.some((x) => normaliser(x) === normaliser(e.show!.name))) return [false, 'émission exclue par le profil'];
       c.auteur = e.show.name;
+      c.editeur = editeurDeduit(e.show.name, e.show.publisher ?? c.editeur ?? '');
     }
     c.duree_ms = e.duration_ms;
     return [true, ''];

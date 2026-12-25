@@ -142,6 +142,8 @@ details.famille > .actions, details.famille > .rubriques { padding: 0 .7rem; } d
 .rub:has(input:checked) { border-color: var(--piste); background: color-mix(in srgb, var(--piste) 10%, var(--surface)); }
 .rub-corps { display: flex; flex-direction: column; min-width: 0; } .rub-corps b { font: 600 1.15rem/1.15 var(--cond); }
 .rub-q { margin-top: .2rem; font-size: .92rem; line-height: 1.4; color: var(--doux); text-wrap: pretty; }
+.champ-famille { display: block; margin: .2rem 0 .35rem; font: 600 1.05rem/1.2 var(--cond); letter-spacing: .01em; }
+#famille { min-height: 52px; margin-bottom: .8rem; font-size: 17px; cursor: pointer; }
 .derniere { margin: 1.4rem 0 0; color: var(--doux); font-size: .92rem; }
 
 .barre-action { position: sticky; bottom: calc(56px + env(safe-area-inset-bottom, 0px)); z-index: 4; margin: 1.2rem -1.1rem 0; padding: .6rem 1.1rem .7rem; background: color-mix(in srgb, var(--papier) 94%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-top: 1px solid var(--trait); }

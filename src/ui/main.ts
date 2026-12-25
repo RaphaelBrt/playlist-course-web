@@ -20,7 +20,6 @@ let erreurProfil = '';
 let prep: Preparation | null = null;
 let reglages: Reglages = stock.reglages();
 let dernierCree: Donnees | null = null; // course créée pendant cette session : affichée jusqu'à « Nouvelle course »
-const famillesOuvertes = new Set<string>();
 let rapportMigration = '';
 let occupe = '';
 let erreur = '';
@@ -85,7 +84,13 @@ function programme(d: Donnees): string {
 // ---------- Réglage de la course : durée et rubriques ----------
 const enHeures = (min: number) => dureeCourte(min);
 const PRESETS = [20, 30, 45, 60, 90, 120];
-const pool = (): string[] => reglages.selection.filter((id) => cfg!.themes.some((t) => t.id === id));
+/** Rubriques candidates : celles de la famille choisie dans la liste déroulante (vide : toutes). */
+const pool = (): string[] => {
+  const f = reglages.famille ?? '';
+  if (!f || !(cfg!.familles ?? []).some((x) => x.id === f)) return [];
+  return cfg!.themes.filter((t) => t.famille === f).map((t) => t.id);
+};
+const nomFamille = () => cfg!.familles?.find((f) => f.id === reglages.famille)?.libelle ?? '';
 
 function libelleCanevas(): string {
   const p = parametresCourse(cfg!, reglages.duree);
@@ -95,9 +100,9 @@ function libelleCanevas(): string {
 
 function resumeSelection(): string {
   const n = pool().length;
-  if (reglages.aleatoire) return n ? `Tirage au sort pondéré parmi ${n} rubrique${n > 1 ? 's' : ''} cochée${n > 1 ? 's' : ''}, selon la répétition espacée.` : `Tirage au sort pondéré parmi les ${cfg!.themes.length} rubriques, selon la répétition espacée.`;
-  if (!n) return 'Aucune rubrique cochée : rotation automatique parmi toutes, selon la répétition espacée.';
-  return n === 1 ? '1 rubrique cochée : la course portera sur elle.' : `${n} rubriques cochées : la rotation espacée choisit la prochaine parmi elles.`;
+  if (reglages.aleatoire) return n ? `Tirage au sort pondéré parmi les ${n} sous-rubriques de « ${nomFamille()} », selon la répétition espacée.` : `Tirage au sort pondéré parmi les ${cfg!.themes.length} rubriques, selon la répétition espacée.`;
+  if (!n) return 'Toutes les grandes rubriques : rotation automatique parmi toutes les sous-rubriques, selon la répétition espacée.';
+  return `« ${nomFamille()} » : la course traitera une de ses ${n} sous-rubriques, choisie selon la répétition espacée et l’historique.`;
 }
 
 function apercuProchaine(): string {
@@ -121,25 +126,18 @@ function sectionDuree(): string {
     <p class="aide" id="duree-aide">${esc(libelleCanevas())}</p></section>`;
 }
 
-function carteRubrique(t: Config['themes'][number]): string {
-  const coche = reglages.selection.includes(t.id);
-  return `<label class="rub"><input type="checkbox" data-rub="${esc(t.id)}"${coche ? ' checked' : ''}>
-    <span class="rub-corps"><b>${esc(t.titre)}</b><span class="rub-q">${esc(t.paradoxe)}</span></span></label>`;
-}
-
 function sectionRubriques(): string {
   const familles = cfg!.familles ?? [];
-  const parFam = (f: string) => cfg!.themes.filter((t) => t.famille === f);
-  const nb = (f: string) => parFam(f).filter((t) => reglages.selection.includes(t.id)).length;
-  return `<section class="reglage" aria-labelledby="h-rub"><h2 id="h-rub">Rubriques</h2>
+  const choisie = familles.some((f) => f.id === reglages.famille) ? reglages.famille : '';
+  return `<section class="reglage" aria-labelledby="h-rub"><h2 id="h-rub">Grande rubrique</h2>
+    <label class="champ-famille" for="famille">Choisir une grande rubrique</label>
+    <select id="famille" name="famille">
+      <option value=""${choisie ? '' : ' selected'}>Toutes les grandes rubriques</option>
+      ${familles.map((f) => `<option value="${esc(f.id)}"${f.id === choisie ? ' selected' : ''}>${esc(f.libelle)} (${cfg!.themes.filter((t) => t.famille === f.id).length})</option>`).join('')}
+    </select>
     <label class="interrupteur"><input type="checkbox" role="switch" id="aleatoire"${reglages.aleatoire ? ' checked' : ''}>
       <span class="piste-sw" aria-hidden="true"></span><span class="sw-texte"><b>Thème aléatoire</b><span class="aide">Tirage pondéré qui respecte la répétition espacée (retours à 4, 8 et 16 courses).</span></span></label>
-    <p class="aide" id="rub-resume" aria-live="polite">${esc(resumeSelection())}</p>
-    <div class="actions"><button type="button" class="btn petit" data-act="rub-toutes">Tout cocher</button><button type="button" class="btn petit" data-act="rub-aucune">Tout décocher</button></div>
-    ${familles.map((f) => `<details class="famille" data-fam="${esc(f.id)}"${famillesOuvertes.has(f.id) || nb(f.id) ? ' open' : ''}>
-      <summary><span class="fam-nom">${esc(f.libelle)}</span><span class="fam-n" id="fam-n-${esc(f.id)}">${nb(f.id)}/${parFam(f.id).length}</span></summary>
-      <div class="actions"><button type="button" class="btn petit" data-act="fam-toutes" data-fam="${esc(f.id)}">Tout cocher</button><button type="button" class="btn petit" data-act="fam-aucune" data-fam="${esc(f.id)}">Tout décocher</button></div>
-      <div class="rubriques">${parFam(f.id).map(carteRubrique).join('')}</div></details>`).join('')}</section>`;
+    <p class="aide" id="rub-resume" aria-live="polite">${esc(resumeSelection())}</p></section>`;
 }
 
 /** Met à jour l'écran de réglage sans le reconstruire (conserve défilement, focus et familles ouvertes). */
@@ -155,11 +153,7 @@ function majReglagesUI() {
   $('#rub-resume').textContent = resumeSelection();
   const cible = document.querySelector('#apercu-theme'); if (cible) cible.textContent = apercuProchaine();
   const lib = document.querySelector('#lib-preparer'); if (lib) lib.textContent = `Préparer la course de ${enHeures(d)}`;
-  for (const f of cfg!.familles ?? []) {
-    const ts = cfg!.themes.filter((t) => t.famille === f.id);
-    const n = document.querySelector(`#fam-n-${f.id}`); if (n) n.textContent = `${ts.filter((t) => reglages.selection.includes(t.id)).length}/${ts.length}`;
-  }
-  document.querySelectorAll<HTMLInputElement>('input[data-rub]').forEach((i) => { i.checked = reglages.selection.includes(i.dataset.rub!); });
+  const sf = document.querySelector<HTMLSelectElement>('#famille'); if (sf) sf.value = (cfg!.familles ?? []).some((f) => f.id === reglages.famille) ? reglages.famille! : '';
   stock.setReglages(reglages);
 }
 
@@ -180,7 +174,7 @@ function vueCourse(): string {
     const der = h.courses.at(-1);
     const peutPreparer = stock.clientId() && connecte() && !occupe;
     return `<header class="tete"><p class="numero" aria-label="Course ${numero}">${num3(numero)}</p>
-      <div><h1>Nouvelle course</h1><p class="sous">Choisissez la durée et les rubriques.</p></div></header>
+      <div><h1>Nouvelle course</h1><p class="sous">Choisissez la durée et la grande rubrique.</p></div></header>
       ${erreur ? `<p class="erreur" role="alert">${esc(erreur)}</p>` : ''}
       ${rapportMigration ? `<p class="aide" role="status">${esc(rapportMigration)}</p>` : ''}
       ${sectionDuree()}${sectionRubriques()}
@@ -305,15 +299,9 @@ async function agir(act: string) {
 /** Actions de réglage : mises à jour ciblées du DOM (pas de rendu complet). */
 function actionReglage(b: HTMLElement): boolean {
   const act = b.dataset.act!;
-  const tous = cfg!.themes.map((t) => t.id);
-  const deFam = (f: string) => cfg!.themes.filter((t) => t.famille === f).map((t) => t.id);
   if (act === 'duree-moins') reglages.duree = normaliserDuree(reglages.duree - DUREE_PAS);
   else if (act === 'duree-plus') reglages.duree = normaliserDuree(reglages.duree + DUREE_PAS);
   else if (act === 'duree-fixe') reglages.duree = normaliserDuree(b.dataset.v);
-  else if (act === 'rub-toutes') reglages.selection = tous;
-  else if (act === 'rub-aucune') reglages.selection = [];
-  else if (act === 'fam-toutes') reglages.selection = [...new Set([...reglages.selection, ...deFam(b.dataset.fam!)])];
-  else if (act === 'fam-aucune') reglages.selection = reglages.selection.filter((id) => !deFam(b.dataset.fam!).includes(id));
   else return false;
   majReglagesUI();
   return true;
@@ -326,18 +314,10 @@ document.addEventListener('input', (ev) => {
   const t = ev.target as HTMLInputElement;
   if (t.id === 'duree' && cfg) { reglages.duree = normaliserDuree(t.value); majReglagesUI(); }
 });
-document.addEventListener('toggle', (ev) => {
-  const el = ev.target as HTMLDetailsElement;
-  if (el.matches?.('details.famille')) { el.open ? famillesOuvertes.add(el.dataset.fam!) : famillesOuvertes.delete(el.dataset.fam!); }
-}, true);
 document.addEventListener('change', async (ev) => {
   const t = ev.target as HTMLInputElement;
   if (t.id === 'aleatoire') { reglages.aleatoire = t.checked; majReglagesUI(); }
-  if (t.dataset?.rub) {
-    const sel = new Set(reglages.selection);
-    t.checked ? sel.add(t.dataset.rub) : sel.delete(t.dataset.rub);
-    reglages.selection = cfg!.themes.map((x) => x.id).filter((id) => sel.has(id)); majReglagesUI();
-  }
+  if (t.id === 'famille') { reglages.famille = (t as unknown as HTMLSelectElement).value; majReglagesUI(); }
   if (t.id === 'import' && t.files?.[0]) {
     try { const { historique } = migrerHistorique(lireHistorique(JSON.parse(await t.files[0].text())), cfg!); stock.setHistorique(historique); annoncer('Historique importé.'); }
     catch (e) { annoncer((e as Error).message); alert((e as Error).message); }
@@ -358,6 +338,11 @@ window.addEventListener('hashchange', rendre);
     cfg = analyser(await r.json(), await rr.json());
     reglages.duree = normaliserDuree(reglages.duree);
     reglages.selection = reglages.selection.filter((id) => cfg!.themes.some((t) => t.id === id));
+    if (reglages.famille === undefined) { // réglages 1.1/1.2 : une sélection limitée à une seule famille devient cette famille
+      const fams = new Set(reglages.selection.map((id) => cfg!.themes.find((t) => t.id === id)!.famille));
+      reglages.famille = fams.size === 1 && reglages.selection.length < cfg!.themes.length ? [...fams][0] : '';
+    }
+    if (reglages.famille && !(cfg!.familles ?? []).some((f) => f.id === reglages.famille)) reglages.famille = '';
     const m = stock.migrer(cfg);
     if (m) rapportMigration = `Historique migré vers les rubriques : ${m.courses} course${m.courses > 1 ? 's' : ''} conservée${m.courses > 1 ? 's' : ''}${m.inconnues.length ? `, ${m.inconnues.length} ancien${m.inconnues.length > 1 ? 's' : ''} thème${m.inconnues.length > 1 ? 's' : ''} gardé${m.inconnues.length > 1 ? 's' : ''} tel${m.inconnues.length > 1 ? 's' : ''} quel${m.inconnues.length > 1 ? 's' : ''}` : ''}. Copie d’origine : pc.historique.v1.`;
   } catch (e) { erreurProfil = 'Profil interets.json illisible : ' + (e as Error).message; }

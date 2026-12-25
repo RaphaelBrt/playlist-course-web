@@ -3,10 +3,11 @@ import { createHash } from 'node:crypto';
 import type { Config } from '../../src/logic/config';
 import { normaliser } from '../../src/logic/texte';
 import { mulberry32 } from '../../src/logic/hasard';
+import { construireCorpus, rechercherCorpus } from './corpusRealiste';
 
 export interface Reponse { status: number; body: unknown; headers?: Record<string, string> }
 
-export function fauxSpotify(cfg: Config, maintenant: Date) {
+export function fauxSpotify(cfg: Config, maintenant: Date, options: { realiste?: boolean; rubriques?: { id: string; titre: string; mots_cles: string[] }[] } = {}) {
   const r = mulberry32(42);
   const tracks: any[] = [], shows: any[] = [], episodes = new Map<string, any>();
   const playlists = new Map<string, string[]>();
@@ -24,9 +25,17 @@ export function fauxSpotify(cfg: Config, maintenant: Date) {
     tracks.push({ id: i, name: m.titre, uri: `spotify:track:${i}`, type: 'track', duration_ms: 150000 + Math.floor(r() * 180000),
       is_playable: true, is_local: false, artists: [{ id: 'a' + i, name: m.artiste, uri: '' }], external_urls: { spotify: `https://open.spotify.com/track/${i}` } });
   }
+  const corpus = options.realiste ? construireCorpus(maintenant, options.rubriques ?? []) : null;
   const jour = (k: number) => { const d = new Date(maintenant.getTime() - k * 86400000); return d.toISOString().slice(0, 10); };
   for (const e of cfg.emissions) {
     const sid = id('s');
+    if (corpus) { // mode réaliste : les émissions du profil reprennent les épisodes SIMULÉS du corpus
+      const cs = corpus.shows.find((c) => normaliser(c.name) === normaliser(e.nom));
+      const eps = cs ? corpus.episodes.filter((x) => x.show.id === cs.id).map((x) => ({ ...x.ep, show: { id: sid, name: e.nom, uri: `spotify:show:${sid}` } })) : [];
+      for (const ep of eps) episodes.set(ep.id, ep);
+      shows.push({ id: sid, name: e.nom, uri: `spotify:show:${sid}`, languages: [e.langue], publisher: cs?.publisher, eps });
+      continue;
+    }
     const eps = Array.from({ length: 12 }, (_, k) => {
       const eid = id('e');
       const ep = { id: eid, name: `${e.nom} — épisode SIMULÉ ${k + 1}`, uri: `spotify:episode:${eid}`, type: 'episode',
@@ -36,6 +45,12 @@ export function fauxSpotify(cfg: Config, maintenant: Date) {
       episodes.set(eid, ep); return ep;
     });
     shows.push({ id: sid, name: e.nom, uri: `spotify:show:${sid}`, languages: [e.langue], eps });
+  }
+  if (corpus) {
+    const duProfil = new Set(cfg.emissions.map((e) => normaliser(e.nom)));
+    corpus.shows = corpus.shows.filter((c) => !duProfil.has(normaliser(c.name)));
+    corpus.episodes = corpus.episodes.filter((x) => !duProfil.has(normaliser(x.show.name)));
+    for (const x of corpus.episodes) episodes.set(x.ep.id, { ...x.ep, show: x.show });
   }
   const page = (items: unknown[]) => ({ items, next: null, total: items.length });
   const sansShow = ({ show, ...e }: any) => e;
@@ -56,13 +71,28 @@ export function fauxSpotify(cfg: Config, maintenant: Date) {
     const q = u.searchParams, p = u.pathname.replace('/v1', '').split('/').filter(Boolean);
     if (methode === 'GET' && p[0] === 'search') {
       const t = q.get('type'), txt = normaliser(q.get('q') ?? '');
-      if (t === 'show') return { status: 200, body: { shows: page(shows.filter((s) => txt.includes(normaliser(s.name))).map(({ eps, ...s }) => s)) } };
+      if (t === 'show') {
+        const profil = shows.filter((s) => txt.includes(normaliser(s.name))).map(({ eps, ...s }) => s);
+        if (!corpus) return { status: 200, body: { shows: page(profil) } };
+        const noms = new Set(profil.map((s) => normaliser(s.name)));
+        const autres = rechercherCorpus(corpus, q.get('q') ?? '', 'show', 10, +(q.get('offset') ?? 0)).filter((s) => !noms.has(normaliser(s.name)));
+        return { status: 200, body: { shows: page([...profil, ...autres].slice(0, +(q.get('limit') ?? 5))) } };
+      }
       if (t === 'track') return { status: 200, body: { tracks: page(tracks.filter((x) => txt.includes(normaliser(x.name)) && txt.includes(normaliser(x.artists[0].name))).slice(0, 10)) } };
-      if (t === 'episode') return { status: 200, body: { episodes: page([null]) } };
+      if (t === 'episode') {
+        if (!corpus) return { status: 200, body: { episodes: page([null]) } };
+        return { status: 200, body: { episodes: page(rechercherCorpus(corpus, q.get('q') ?? '', 'episode', Math.min(10, +(q.get('limit') ?? 5)), +(q.get('offset') ?? 0))) } };
+      }
     }
     if (methode === 'GET' && p[0] === 'shows') {
       const s = shows.find((s) => s.id === p[1]);
-      return s ? { status: 200, body: page(s.eps.slice(0, +(q.get('limit') ?? 50)).map(sansShow)) } : { status: 404, body: { error: { status: 404, message: 'Not found' } } };
+      if (s) return { status: 200, body: page(s.eps.slice(0, +(q.get('limit') ?? 50)).map(sansShow)) };
+      if (corpus && corpus.shows.some((c) => c.id === p[1])) {
+        const eps = corpus.episodes.filter((x) => x.show.id === p[1]).map((x) => x.ep).sort((a, b) => b.release_date.localeCompare(a.release_date));
+        const off = +(q.get('offset') ?? 0);
+        return { status: 200, body: page(eps.slice(off, off + +(q.get('limit') ?? 20))) };
+      }
+      return { status: 404, body: { error: { status: 404, message: 'Not found' } } };
     }
     if (methode === 'GET' && p[0] === 'episodes') { const e = episodes.get(p[1]); return e ? { status: 200, body: e } : { status: 404, body: {} }; }
     if (methode === 'GET' && p[0] === 'tracks') { const t = tracks.find((t) => t.id === p[1]); return t ? { status: 200, body: t } : { status: 404, body: {} }; }

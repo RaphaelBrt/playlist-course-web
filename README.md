@@ -2,6 +2,14 @@
 
 Web app installable (PWA) qui porte le programme `playlist-course` : une course, une playlist Spotify dont **la durée se choisit de 20 min à 2 h** (pas de 5 min, 60 min par défaut), construite sur une **rubrique** problématisée (échauffement, actualité de moins de 30 jours avec repli à 90, idées, culture, intermèdes, retour au calme), en rotation espacée (4, 8, 16), écho musical, question de liaison, rappels n−1/n−3/n−7, aucun épisode rediffusé, marché FR, relecture de la playlist après création, fiche imprimable A4.
 
+## Version 1.3 : émissions plus variées et mieux ciblées, choix par grande rubrique
+
+- **Choix par grande rubrique** : l'écran « Nouvelle course » propose une liste déroulante des familles (Stratégie et défense, Puissance aérospatiale, Technologies, etc.), plus « Toutes les grandes rubriques ». Une famille choisie donne une de ses sous-rubriques, tirée selon la répétition espacée et l'historique. L'option « Thème aléatoire » reste, limitée à la famille choisie. Un ancien réglage dont les rubriques cochées appartenaient toutes à une même famille devient cette famille. L'historique et la migration ne changent pas.
+- **Recherche d'émissions** : requêtes plus précises (expressions exactes et paires de mots-clés), recherche d'émissions spécialistes du thème en plus des épisodes, relecture de l'épisode pour connaître son émission et son éditeur.
+- **Score** : pertinence (mots-clés de la rubrique dans le titre, la description et le nom de l'émission, plus les mots du titre et de la problématique), bonus pour une source de confiance publique (bonus, jamais filtre), fraîcheur pour l'actualité, pénalité si l'émission a été entendue dans les 8 dernières courses. Les épisodes sous le seuil de pertinence passent en fin de liste.
+- **Diversité** : au plus un épisode d'une même émission et d'un même éditeur par playlist (donc un seul de The Economist), sauf si aucun autre épisode pertinent ne convient à la durée.
+- Mesure avant/après sur un faux Spotify réaliste (données simulées) : voir les tests `tests/unit/selection.test.ts`.
+
 ## Version 1.2 : famille « Puissance aérospatiale »
 
 - **49 rubriques en 10 familles** : une nouvelle famille, « Puissance aérospatiale », regroupe 7 rubriques sur l'emploi opérationnel de la puissance aérienne et spatiale : doctrine d'emploi air-espace (France et OTAN) ; entrée en premier, SEAD/DEAD et espace aérien contesté ; défense aérienne et antimissile intégrée (IAMD) ; commandement et opérations multi-milieux multi-champs ; espace militaire et opérations spatiales ; drones, masse et attrition dans le combat aérien ; activité, préparation opérationnelle, MCO et ressources humaines. Chacune pose une question, avec 6 mots-clés FR/EN pour la recherche d'émissions.
